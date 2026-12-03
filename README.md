@@ -1,6 +1,6 @@
 # sulavparajuli.com
 
-Personal portfolio of Sulav Parajuli. One self-contained page (`index.html`), served by GitHub Pages at https://www.sulavparajuli.com.
+Personal portfolio of Sulav Parajuli. One self-contained page (`index.html`), served by GitHub Pages at https://www.sulavparajuli.com.np.
 
 ## Edit content
 - Projects: the `P` array in the script near the bottom, plus the buttons in `#plist`.
