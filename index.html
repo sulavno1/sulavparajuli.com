@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2b48">
+<meta name="description" content="Sulav Parajuli: mechanical engineer in power electronics, semiconductor packaging and thermal-fluid systems.">
+<meta property="og:title" content="Sulav Parajuli">
+<meta property="og:description" content="Mechanical engineer in power electronics, semiconductor packaging and thermal-fluid systems.">
+<meta property="og:url" content="https://www.sulavparajuli.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.sulavparajuli.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2b48'/%3E%3Cpath d='M6 26h20M6 6v20M16 9v14M9 16h14' stroke='%23ff806a' stroke-width='2'/%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Sulav Parajuli</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one engineering drawing sheet that fills the screen. Zone-marked border, sheet index on the left,
+   the active sheet in the drawing area, a title block along the bottom. Sheets swap instead of scrolling. */
+:root {
+  /* blueprint is the default sheet; the vellum sheet is opt-in via the toggle */
+  --paper: #0f2b48;        /* blueprint */
+  --ink: #e5eef7;
+  --ink-2: #9db6cd;
+  --grid: rgba(229, 238, 247, .06);
+  --grid-major: rgba(229, 238, 247, .12);
+  --line: rgba(229, 238, 247, .5);
+  --red: #ff806a;          /* redline markup */
+  --red-soft: rgba(255, 128, 106, .12);
+  --water: rgba(120, 190, 255, .16);
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-mono: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --zone: 22px;
+  color-scheme: dark;
+}
+:root[data-sheet="vellum"] {
+  --paper: #edf2f5; --ink: #132f4c; --ink-2: #4b6680;
+  --grid: rgba(19, 47, 76, .07); --grid-major: rgba(19, 47, 76, .13); --line: rgba(19, 47, 76, .55);
+  --red: #c23d2b; --red-soft: rgba(194, 61, 43, .1); --water: rgba(40, 110, 170, .18);
+  color-scheme: light;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* ---------- sheet frame ---------- */
+.sheet {
+  position: relative;
+  height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--zone);
+  border: 1px solid var(--line);
+}
+.zones { position: absolute; display: flex; font: 500 10px/1 var(--font-mono); color: var(--ink-2); pointer-events: none; }
+.zones span { flex: 1; display: grid; place-items: center; }
+.zones.h { left: var(--zone); right: var(--zone); height: var(--zone); }
+.zones.h span + span { border-left: 1px solid var(--line); }
+.zones.top { top: 0; } .zones.bottom { bottom: 0; }
+.zones.v { top: var(--zone); bottom: var(--zone); width: var(--zone); flex-direction: column; }
+.zones.v span + span { border-top: 1px solid var(--line); }
+.zones.left { left: 0; } .zones.right { right: 0; }
+
+.inner {
+  position: relative;
+  height: 100%;
+  border: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "nav main" "tb tb";
+  overflow: hidden;
+}
+
+/* crosshair (fine pointers only) */
+.cross { position: absolute; pointer-events: none; background: var(--red); opacity: 0; transition: opacity .2s; z-index: 1; }
+.cross.x { left: 0; right: 0; height: 1px; }
+.cross.y { top: 0; bottom: 0; width: 1px; }
+.inner.tracking .cross { opacity: .22; }
+
+/* ---------- sheet index ---------- */
+nav.index {
+  grid-area: nav;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.brand { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+.brand .name { font: 700 34px/0.95 var(--font-display); letter-spacing: .01em; text-transform: uppercase; margin: 0; }
+.brand .role { font: 500 11px/1.4 var(--font-mono); color: var(--ink-2); margin-top: 6px; letter-spacing: .04em; text-transform: uppercase; }
+.tabs { list-style: none; margin: 0; padding: 8px 0; display: flex; flex-direction: column; flex: 1; }
+.tabs a {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: baseline;
+  padding: 9px 18px;
+  text-decoration: none;
+  color: var(--ink-2);
+  position: relative;
+  transition: color .15s, background .15s;
+}
+.tabs a .no { font: 500 11px var(--font-mono); letter-spacing: .04em; }
+.tabs a .lbl { font: 600 19px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
+.tabs a:hover { color: var(--ink); background: var(--red-soft); }
+.tabs a[aria-current="page"] { color: var(--ink); }
+.tabs a[aria-current="page"]::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; background: var(--red);
+}
+.tabs a[aria-current="page"] .no { color: var(--red); }
+.keys { padding: 12px 18px; border-top: 1px solid var(--line); font: 400 10.5px/1.5 var(--font-mono); color: var(--ink-2); }
+.keys kbd { font: inherit; border: 1px solid var(--line); padding: 0 4px; border-radius: 2px; }
+.theme-btn {
+  margin-top: 8px; background: none; border: 1px solid var(--line); color: var(--ink-2);
+  font: 500 10.5px var(--font-mono); padding: 3px 8px; cursor: pointer; text-transform: uppercase; letter-spacing: .05em;
+}
+.theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- drawing area ---------- */
+main { grid-area: main; position: relative; min-height: 0; min-width: 0; }
+.panel {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  padding: 26px 32px 24px;
+  display: flex; flex-direction: column; gap: 18px;
+  animation: in .45s ease both;
+}
+.panel[hidden], [hidden] { display: none !important; }
+@keyframes in { from { opacity: .0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.eyebrow { font: 500 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--red); display: flex; gap: 10px; align-items: center; }
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--line); opacity: .5; }
+h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+h1 { font-size: clamp(34px, 4.4vw, 56px); line-height: .95; font-weight: 700; }
+h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1; font-weight: 700; }
+h3 { font-size: 21px; line-height: 1.05; font-weight: 600; }
+p { margin: 0; max-width: 64ch; }
+.lede { font-size: 16.5px; color: var(--ink); }
+.muted { color: var(--ink-2); }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: 500 12px/1 var(--font-mono); padding: 6px 9px; border: 1px solid var(--line);
+  color: var(--ink); background: var(--paper);
+}
+.chip.ph, .ph-box { border-style: dashed; color: var(--ink-2); }
+.ph-tag { font: 500 10px var(--font-mono); color: var(--red); text-transform: uppercase; letter-spacing: .08em; }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
+.flow svg { width: 100%; height: auto; display: block; overflow: visible; }
+.flow .node rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; transition: fill .2s; }
+.flow .node text { fill: var(--ink); font: 600 15px var(--font-display); text-transform: uppercase; letter-spacing: .04em; }
+.flow .node.core rect { stroke: var(--red); stroke-width: 2; }
+.flow .node.core text { fill: var(--red); }
+.flow .node:hover rect, .flow .node.lit rect { fill: var(--red-soft); }
+.flow .wire { stroke: var(--line); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.flow .wire.lit { stroke: var(--red); stroke-dasharray: none; }
+.flow .dim { fill: var(--ink-2); font: 400 10px var(--font-mono); }
+.flow .arrow { fill: var(--line); }
+.flow .note { fill: var(--ink-2); font: 400 11px var(--font-body); }
+.callout { border-left: 2px solid var(--red); padding: 2px 0 2px 12px; font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+
+/* projects */
+.proj { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; min-height: 0; flex: 1; }
+.plist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.plist button {
+  width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+  padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; font: inherit;
+}
+.plist button .t { font: 600 16px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
+.plist button .s { font: 400 11px var(--font-mono); color: var(--ink-2); }
+.plist button[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 3px 0 0 var(--red); }
+.plist button.ph { border-style: dashed; color: var(--ink-2); }
+.pdetail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.figure { position: relative; border: 1px solid var(--line); background: var(--paper); }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure .cap { position: absolute; left: 10px; bottom: 8px; font: 400 10.5px var(--font-mono); color: var(--ink-2); }
+.stamp {
+  position: absolute; right: 14px; top: 12px; transform: rotate(-6deg);
+  border: 2px solid var(--red); color: var(--red); padding: 5px 9px; text-align: center;
+  font: 700 13px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .06em; background: var(--paper);
+}
+.stamp small { display: block; font: 500 9.5px/1.3 var(--font-mono); letter-spacing: .04em; }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+.specs div { padding: 8px 10px; }
+.specs div + div { border-left: 1px solid var(--line); }
+.specs dt { font: 500 10px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.specs dd { margin: 2px 0 0; font: 600 16px var(--font-display); text-transform: uppercase; letter-spacing: .02em; }
+.ph-box { border: 1px dashed var(--line); padding: 26px 20px; display: grid; gap: 8px; place-items: start; }
+
+/* now */
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); gap: 32px; align-items: center; }
+.wafer-wrap { position: relative; }
+.wafer-wrap canvas { width: 100%; aspect-ratio: 1; display: block; max-width: 100%; cursor: crosshair; }
+.readout { font: 400 11px var(--font-mono); color: var(--ink-2); margin-top: 6px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.pipeline { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); width: fit-content; max-width: 100%; }
+.pipeline { list-style: none; margin: 0; padding: 0; }
+.pipeline li { font: 500 11px var(--font-mono); padding: 7px 10px; text-transform: uppercase; letter-spacing: .05em; }
+.pipeline li + li { border-left: 1px solid var(--line); }
+.pipeline li.on { background: var(--red-soft); color: var(--red); }
+
+/* work */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.timeline .when { font: 500 12px var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.timeline .what h3 { font-size: 20px; }
+.timeline .what p { font-size: 14px; color: var(--ink-2); }
+.timeline li.ph .when, .timeline li.ph h3 { color: var(--ink-2); }
+.timeline li.ph h3::after { content: " ▢"; color: var(--red); font-size: .7em; }
+
+/* services */
+.svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); }
+.svc section { padding: 14px 16px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; display: grid; gap: 8px; align-content: start; transition: background .2s; }
+.svc section:hover { background: var(--red-soft); }
+.svc .code { font: 500 10.5px var(--font-mono); color: var(--red); letter-spacing: .08em; text-transform: uppercase; }
+.svc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 14px; }
+.svc li { display: flex; gap: 8px; align-items: baseline; }
+.svc li::before { content: "+"; font-family: var(--font-mono); color: var(--ink-2); font-size: 12px; }
+.svc abbr { text-decoration: none; border-bottom: 1px dotted var(--ink-2); cursor: help; }
+.cta { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--font-display); text-transform: uppercase; letter-spacing: .06em; padding: 9px 14px; border: 1.5px solid var(--ink); text-decoration: none; width: fit-content; }
+.cta:hover { background: var(--ink); color: var(--paper); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+form { display: grid; gap: 12px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: grid; gap: 4px; font: 500 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+input, select, textarea {
+  font: 400 15px var(--font-body); color: var(--ink); background: var(--paper);
+  border: none; border-bottom: 1.5px solid var(--line); padding: 7px 2px; border-radius: 0; width: 100%;
+}
+textarea { resize: vertical; min-height: 96px; border: 1.5px solid var(--line); padding: 8px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); }
+.send { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn {
+  font: 600 16px var(--font-display); text-transform: uppercase; letter-spacing: .06em;
+  background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); padding: 9px 18px; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--red); border-color: var(--red); }
+.btn.ghost { background: none; color: var(--ink); }
+.btn.ghost:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.addr { font: 500 18px var(--font-mono); user-select: all; word-break: break-all; }
+.hint { font-size: 12.5px; color: var(--ink-2); }
+
+.creds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); margin: 0; }
+.creds div { padding: 7px 10px; }
+.creds div + div { border-left: 1px solid var(--line); }
+.creds dt { font: 500 10px var(--font-mono); color: var(--ink-2); letter-spacing: .04em; }
+.creds dd { margin: 1px 0 0; font: 600 15px/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .02em; }
+.plist button { padding: 7px 11px; }
+.plist button .t { font-size: 15px; }
+.work { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.work .timeline > li { grid-template-columns: 104px minmax(0, 1fr); padding: 10px 0; gap: 14px; }
+.work .timeline .lines li { display: list-item; padding: 0; border: none; }
+.work .timeline .what p { font-size: 13.5px; max-width: 70ch; }
+.side { display: grid; gap: 12px; }
+.side section { display: grid; gap: 8px; }
+.side h3 { font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.side p { font-size: 13.5px; line-height: 1.4; }
+.side a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; }
+.fig-ink { stroke: var(--ink); fill: none; stroke-width: 1.6; }
+.fig-thin { stroke: var(--ink-2); fill: none; stroke-width: 1.1; }
+.fig-red { stroke: var(--red); fill: none; stroke-width: 1.8; }
+.fig-fill { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.fig-water { fill: var(--water); stroke: none; }
+.fig-t { fill: var(--ink-2); font: 400 11px var(--font-mono); }
+.fig-tr { fill: var(--red); font: 500 11px var(--font-mono); }
+
+.plist .grp { font: 500 10px var(--font-mono); color: var(--red); text-transform: uppercase; letter-spacing: .1em; padding: 6px 2px 0; }
+.plist .grp:first-child { padding-top: 0; }
+.scholar { color: var(--red); text-underline-offset: 3px; }
+.creds dd .scholar { font: 500 11px var(--font-mono); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.roles { font: 500 12px/1.5 var(--font-mono); color: var(--ink) !important; margin-top: 2px; }
+.lines { margin: 4px 0 0; padding-left: 16px; font-size: 13.5px; color: var(--ink-2); display: grid; gap: 2px; }
+.lines li::marker { color: var(--red); }
+.pubs { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.3; }
+.pubs li::marker { font: 500 11px var(--font-mono); color: var(--ink-2); }
+.pubs li > span.muted, .pubs li > a + span, .pubs li > span + span { display: block; font-size: 11.5px; }
+.pubs a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; }
+.drift { animation: drift 4s linear infinite; }
+@keyframes drift { from { transform: translateX(0); opacity: 1; } 80% { opacity: 1; } to { transform: translateX(40px); opacity: 0; } }
+
+/* ---------- title block ---------- */
+.tb {
+  grid-area: tb;
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr .8fr .7fr .6fr 1fr;
+}
+.tb > div { padding: 6px 10px 7px; min-width: 0; }
+.tb > div + div { border-left: 1px solid var(--line); }
+.tb dt { font: 500 9px var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+.tb dd { margin: 1px 0 0; font: 600 15px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.tb dd.red { color: var(--red); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .svc { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .about-grid, .now, .contact { grid-template-columns: minmax(0, 1fr); }
+  .proj { grid-template-columns: minmax(0, 1fr); }
+  .plist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .plist li { flex: 0 0 200px; scroll-snap-align: start; }
+  .plist .grp { display: none; }
+  .tb { grid-template-columns: 1.4fr 1.6fr .8fr .7fr; }
+  .tb .opt { display: none; }
+}
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  :root { --zone: 0px; }
+  .zones { display: none; }
+  .sheet { border: none; padding: 0; height: auto; }
+  .inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "nav" "main" "tb"; overflow: visible; height: auto; }
+  nav.index { border-right: none; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
+  .tabs li { min-width: 0; border-top: 1px solid var(--line); }
+  .tabs li:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+  .tabs a { grid-template-columns: minmax(0, 1fr); padding: 9px 10px 8px; gap: 0; text-align: center; }
+  .tabs a .no { display: none; }
+  .tabs a .lbl { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .figure .cap { position: static; display: block; padding: 4px 10px 6px; }
+  .work .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tabs a[aria-current="page"]::before { left: 10px; right: 10px; top: auto; bottom: 0; width: auto; height: 3px; }
+  .keys { display: none; }
+  main { min-height: 70vh; }
+  .panel { position: relative; inset: auto; overflow: visible; padding: 20px 16px; }
+  .panel[hidden] { display: none !important; }
+  .row2 { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+  .creds { grid-template-columns: 1fr 1fr; }
+  .creds div:nth-child(3) { border-left: none; }
+  .creds div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .specs div + div { border-left: none; border-top: 1px solid var(--line); }
+  .tb { grid-template-columns: 1fr 1fr; }
+  .tb > div:nth-child(3) { border-left: none; }
+  .tb > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .stamp { position: static; transform: rotate(-3deg); width: fit-content; margin: 10px; }
+}
+@media (max-width: 400px) {
+  .panel { padding: 16px 12px; }
+  .brand .name { font-size: 30px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 26px; }
+  .creds dd { font-size: 14px; }
+  .chip { font-size: 11px; padding: 5px 7px; }
+  .tb dd { font-size: 13px; }
+  .tabs a { padding: 9px 4px 8px; }
+  .tabs a .lbl { font-size: 14.5px; letter-spacing: .01em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift { animation: none; }
+  .panel { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+
+</head>
+<body>
+<div class="sheet">
+  <div class="zones h top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones h bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones v left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+  <div class="zones v right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+  <div class="inner" id="inner">
+    <div class="cross x" id="cx"></div><div class="cross y" id="cy"></div>
+
+    <nav class="index" aria-label="Sheets">
+      <div class="brand">
+        <div>
+          <p class="name">Sulav<br>Parajuli</p>
+          <div class="role">Mechanical engineer<br>Working on next-gen stealth tech</div>
+        </div>
+      </div>
+      <ul class="tabs" id="tabs">
+        <li><a href="#about"><span class="no">SHT 01</span><span class="lbl">About</span></a></li>
+        <li><a href="#projects"><span class="no">SHT 02</span><span class="lbl">Projects</span></a></li>
+        <li><a href="#now"><span class="no">SHT 03</span><span class="lbl">Now</span></a></li>
+        <li><a href="#work"><span class="no">SHT 04</span><span class="lbl">Experience</span></a></li>
+        <li><a href="#services"><span class="no">SHT 05</span><span class="lbl">Services</span></a></li>
+        <li><a href="#contact"><span class="no">SHT 06</span><span class="lbl">Contact</span></a></li>
+      </ul>
+      <div class="keys">
+        <kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>6</kbd> to flip sheets<br>
+        <button class="theme-btn" id="themeBtn" type="button">Blueprint / Vellum</button>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- SHT 01 ABOUT -->
+      <section class="panel" id="about" data-title="About &amp; interests" hidden>
+        <div class="about-grid">
+          <div style="display:grid;gap:16px">
+            <h1>I build from first principles.</h1>
+            <p class="lede">Mechanical engineer in power electronics, semiconductor packaging and thermal-fluid systems. I use physics, maths and material chemistry to make things perform better, run reliably, cost what they should, and be easier to manufacture, assemble and use.</p>
+            <div class="chips" aria-label="Keywords">
+              <span class="chip">Semiconductor packaging</span>
+              <span class="chip">Power electronics cooling</span>
+              <span class="chip">Two-phase heat transfer</span>
+              <span class="chip">ANSYS CFD / FEA</span>
+              <span class="chip">DFM · DFA · DFR</span>
+              <span class="chip">Hydropower</span>
+              <span class="chip">SolidWorks</span>
+              <span class="chip">Python · MATLAB</span>
+            </div>
+            <dl class="creds">
+              <div><dt>MEng</dt><dd>UC Berkeley</dd></div>
+              <div><dt>BE, Gold Medal</dt><dd>Pulchowk, IOE</dd></div>
+              <div><dt>Patents</dt><dd>2 US provisional</dd></div>
+              <div><dt>Published</dt><dd>IEEE PELS Magazine <a class="scholar" href="https://scholar.google.com/scholar?q=%22Sulav+Parajuli%22" target="_blank" rel="noopener">and others</a></dd></div>
+            </dl>
+          </div>
+          <div class="flow" aria-label="Diagram: physics, maths and material chemistry feed first-principles design, which makes products perform better, more reliable, cost justifiable and easier to make and use.">
+            <svg viewBox="0 0 460 320" role="img">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+              <g data-k="in">
+                <path class="wire" data-w="p" d="M128,52 C170,52 170,150 196,150" marker-end="url(#ah)"/>
+                <path class="wire" data-w="m" d="M128,150 L196,150" marker-end="url(#ah)"/>
+                <path class="wire" data-w="c" d="M128,248 C170,248 170,150 196,150" marker-end="url(#ah)"/>
+                <path class="wire" data-w="o1" d="M318,150 C338,150 338,40 354,40" marker-end="url(#ah)"/>
+                <path class="wire" data-w="o2" d="M318,150 C338,150 338,110 354,110" marker-end="url(#ah)"/>
+                <path class="wire" data-w="o3" d="M318,150 C338,150 338,190 354,190" marker-end="url(#ah)"/>
+                <path class="wire" data-w="o4" d="M318,150 C338,150 338,260 354,260" marker-end="url(#ah)"/>
+              </g>
+              <g class="node" data-n="p" tabindex="0"><rect x="8" y="32" width="120" height="40"/><text x="68" y="57" text-anchor="middle">Physics</text></g>
+              <g class="node" data-n="m" tabindex="0"><rect x="8" y="130" width="120" height="40"/><text x="68" y="155" text-anchor="middle">Maths</text></g>
+              <g class="node" data-n="c" tabindex="0"><rect x="8" y="228" width="120" height="40"/><text x="68" y="248" text-anchor="middle">Material</text><text x="68" y="262" text-anchor="middle" style="font-size:12px">chemistry</text></g>
+              <g class="node core" data-n="core" tabindex="0"><rect x="198" y="122" width="120" height="56"/><text x="258" y="146" text-anchor="middle">First</text><text x="258" y="164" text-anchor="middle">principles</text></g>
+              <g class="node" data-n="o1" tabindex="0"><rect x="356" y="20" width="100" height="40"/><text x="406" y="37" text-anchor="middle">Better</text><text x="406" y="52" text-anchor="middle" style="font-size:12px">performance</text></g>
+              <g class="node" data-n="o2" tabindex="0"><rect x="356" y="90" width="100" height="40"/><text x="406" y="115" text-anchor="middle">Reliable</text></g>
+              <g class="node" data-n="o3" tabindex="0"><rect x="356" y="170" width="100" height="40"/><text x="406" y="187" text-anchor="middle">Cost</text><text x="406" y="202" text-anchor="middle" style="font-size:12px">justifiable</text></g>
+              <g class="node" data-n="o4" tabindex="0"><rect x="356" y="240" width="100" height="40"/><text x="406" y="265" text-anchor="middle">Easier</text></g>
+              <text class="dim" x="8" y="12">INPUTS</text>
+              <text class="dim" x="198" y="12">METHOD</text>
+              <text class="dim" x="356" y="12">OUTPUTS</text>
+              <text class="note" id="flowNote" x="8" y="312">Hover a block.</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHT 02 PROJECTS -->
+      <section class="panel" id="projects" data-title="Academic, personal &amp; published projects" hidden>
+        <div class="proj">
+          <ul class="plist" id="plist">
+            <li class="grp">Personal</li>
+            <li><button type="button" data-p="0" aria-pressed="true"><span class="t">Floating trash collector</span><span class="s">2018 award</span></button></li>
+            <li class="grp">Published</li>
+            <li><button type="button" data-p="1" aria-pressed="false"><span class="t">Francis turbine runner</span><span class="s">IOE Graduate Conference</span></button></li>
+            <li class="grp">Academic</li>
+            <li><button type="button" data-p="2" aria-pressed="false"><span class="t">Passive two-phase condenser</span><span class="s">UC Berkeley, ME 258</span></button></li>
+            <li><button type="button" data-p="3" aria-pressed="false"><span class="t">Potassium boiler</span><span class="s">UC Berkeley, ME 258</span></button></li>
+            <li><button type="button" data-p="4" aria-pressed="false"><span class="t">Vortex splitter plate</span><span class="s">Flow-induced vibration</span></button></li>
+            <li class="grp">Industry study</li>
+            <li><button type="button" data-p="5" aria-pressed="false"><span class="t">Helical-baffle heat exchanger</span><span class="s">Plant rehabilitation</span></button></li>
+          </ul>
+
+          <div class="pdetail" id="pd0">
+            <div class="figure">
+              <svg viewBox="0 0 640 250" id="boatSvg" aria-label="Animated schematic: a rider pedals a tricycle on a floating platform, driving a paddle wheel, and the craft moves to the floating trash and scoops it into a front net.">
+                <path id="water" fill="var(--water)" stroke="var(--ink-2)" stroke-width="1.2" d=""/>
+                <g id="trash"></g>
+                <g id="boat">
+                  <g id="paddle"><circle cx="-6" cy="150" r="20" class="fig-fill"/><g id="spokes"></g></g>
+                  <rect x="0" y="140" width="190" height="22" rx="11" class="fig-fill"/>
+                  <path d="M38 140 v22 M76 140 v22 M114 140 v22 M152 140 v22" class="fig-thin"/>
+                  <rect x="8" y="128" width="176" height="12" class="fig-fill"/>
+                  <path d="M188 128 L232 146 L226 166 L190 162" class="fig-ink"/>
+                  <path d="M198 132 L196 163 M208 136 L206 164 M218 140 L215 165 M190 145 L229 156" class="fig-thin" stroke-dasharray="3 3"/>
+                  <circle cx="50" cy="112" r="15" class="fig-fill"/><circle cx="128" cy="112" r="15" class="fig-fill"/>
+                  <path d="M50 112 L82 86 L128 112 M82 86 L92 108 M76 84 h14 M118 76 L128 112 M112 74 h12" class="fig-ink"/>
+                  <circle cx="92" cy="108" r="8" class="fig-thin"/>
+                  <line id="crank" x1="92" y1="108" x2="92" y2="100" class="fig-red"/>
+                  <circle cx="86" cy="50" r="7" class="fig-fill"/>
+                  <path d="M86 57 L82 82 M85 63 L114 74" class="fig-ink"/>
+                  <path id="leg" d="M82 82 L96 94 L92 100" class="fig-ink"/>
+                  <line x1="92" y1="108" x2="-6" y2="150" class="fig-thin" stroke-dasharray="5 3"/>
+                  <line x1="95" y1="218" x2="95" y2="166" stroke="var(--red)" stroke-width="1.8" marker-end="url(#ahr0)"/>
+                  <text class="fig-tr" x="103" y="212">F_b = ρ·g·V_disp</text>
+                </g>
+                <text class="fig-t" x="14" y="24" id="collected">COLLECTED 0 / 5</text>
+                <defs>
+                  <marker id="ahr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker>
+                </defs>
+              </svg>
+              <div class="stamp">Best Application Award<small>MechTrix 8.0, national ME exhibition, 2018</small></div>
+              <span class="cap">FIG. 2.1 · Pedal-driven floater, side elevation, not to scale</span>
+            </div>
+            <h2>Buoyancy-assisted floating trash collector</h2>
+            <p class="muted">A human-powered collector. A rider pedals a tricycle mounted on top of the floater, which turns a paddle wheel, so the craft floats over to the trash and scoops it into a front net instead of waiting for it to drift in. Sustainability was the design theme: the floats and frame reuse recycled products, assembled for real deployment on the water.</p>
+            <dl class="specs">
+              <div><dt>Year</dt><dd>2018</dd></div>
+              <div><dt>Recognition</dt><dd>Best Application, MechTrix 8.0</dd></div>
+              <div><dt>Theme</dt><dd>Sustainability, recycled parts</dd></div>
+            </dl>
+          </div>
+
+          <div class="pdetail" id="pdX" hidden>
+            <div class="figure"><svg viewBox="0 0 640 250" id="pxFig" role="img"></svg><span class="cap" id="pxCap"></span></div>
+            <h2 id="pxTitle"></h2>
+            <p class="muted" id="pxText"></p>
+            <p id="pxLink" hidden><a class="cta" target="_blank" rel="noopener" href="#">Read the paper</a></p>
+            <dl class="specs" id="pxSpecs"></dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHT 03 NOW -->
+      <section class="panel" id="now" data-title="Working on now" hidden>
+        <div class="now">
+          <div style="display:grid;gap:16px">
+            <h1>Next-gen stealth tech</h1>
+            <p class="lede">Innovating next-generation technology for the semiconductor ecosystem.</p>
+            <p class="muted">It is an idea I am working through on my own, from first principles, before talking to anyone about it. The goal is to give it a real shape by Q1 2027.</p>
+            <ol class="pipeline" id="pipeline" aria-label="Roadmap">
+              <li class="on">Idea</li><li>First principles</li><li>Proof of concept</li><li>Real shape, Q1 2027</li>
+            </ol>
+          </div>
+          <div class="wafer-wrap">
+            <canvas id="wafer" width="760" height="760" aria-label="Interactive wafer map. Hover a die to read its coordinates."></canvas>
+            <div class="readout" id="readout">WAFER Ø300 mm · hover a die</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHT 04 WORK -->
+      <section class="panel" id="work" data-title="Work experience" hidden>
+        <div class="work">
+          <ol class="timeline">
+            <li><span class="when">2024 – Dec 2026</span><div class="what"><h3>Ideal Power Inc.</h3>
+              <p class="roles">Packaging and Thermal Engineering Consultant<br>Staff Mechanical Design Engineer</p>
+              <ul class="lines"><li>Delivered Ideal Power's first product, B-TRAN™, from concept to production ready, end to end.</li><li>Delivered Ideal Power's second product, SymCool™, from concept to production ready, end to end.</li><li>First-named inventor on two provisional patent applications.</li></ul></div></li>
+            <li><span class="when">2023 – 2024</span><div class="what"><h3>University of California, Berkeley</h3>
+              <p class="roles">Graduate Student Instructor</p>
+              <ul class="lines"><li>Math 1A and Physics 7A, over 100 students per semester.</li><li>Capstone design lead with GISMO Power: 60% fewer parts through DFM and DFA.</li></ul></div></li>
+            <li><span class="when">2020 – 2023</span><div class="what"><h3>NEA Engineering Company Limited</h3>
+              <p class="roles">Mechanical Engineer</p>
+              <ul class="lines"><li>Recovered 80 kW of lost output in a 200 kW plant, raised Francis runner efficiency 5% at a 439 MW project, designed HVAC for sites up to 2,860 m.</li></ul></div></li>
+            <li><span class="when">2018</span><div class="what"><h3>Surya Nepal Private Limited</h3>
+              <p class="roles">Intern</p>
+              <ul class="lines"><li>Overhead conveyor consolidation that cut annual operating cost 14%.</li></ul></div></li>
+          </ol>
+          <aside class="side">
+            <section><h3>Education</h3>
+              <p><b>MEng, Mechanical Engineering</b><br><span class="muted">University of California, Berkeley, 2024</span></p>
+              <p><b>BE, Mechanical Engineering</b><br><span class="muted">Tribhuvan University, Institute of Engineering, Pulchowk Campus, 2019. Department gold medalist</span></p>
+              <p><b>Advanced Semiconductor Packaging</b><br><span class="muted">Arizona State University certificate, 2024</span></p></section>
+            <section><h3>Publications</h3>
+              <ol class="pubs">
+                <li><a href="https://doi.org/10.1109/MPEL.2025.3595663" target="_blank" rel="noopener">Solid-state circuit protection and control for low and medium voltage applications</a><span class="muted">IEEE Power Electronics Magazine, 2025</span></li>
+                <li><a href="https://doi.org/10.1002/masy.202100485" target="_blank" rel="noopener">Surface modification of polyvinyl alcohol–nanocellulose composites for hydrophobic self-cleaning solar panel cover</a><span class="muted">Macromolecular Symposia, 2022</span></li>
+                <li><a href="https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-043-10062.pdf" target="_blank" rel="noopener">Design and simulation of Francis turbine runner for Betan Karnali Hydroelectric Project</a><span class="muted">10th IOE Graduate Conference, 2021</span></li>
+                <li><a href="https://thuprai.com/book/system-design-and-simulation/table-of-contents/" target="_blank" rel="noopener">System Design and Simulation</a><span class="muted">Book, Thuprai, 2021</span></li>
+                <li><a href="https://wajes.isroset.org/index.php/j/article/view/48" target="_blank" rel="noopener">A study of optimization of aircraft separation using time-based separation at Tribhuvan International Airport</a><span class="muted">World Academics Journal of Engineering Sciences, 2020</span></li>
+                <li><a href="https://engrxiv.org/preprint/view/1339" target="_blank" rel="noopener">Cellulose nanocrystal and polyvinyl alcohol composite film as a transparent, hydrophobic, self-cleaning cover</a><span class="muted">Preprint, 2020</span></li>
+              </ol>
+              <p><a class="scholar" href="https://scholar.google.com/scholar?q=%22Sulav+Parajuli%22" target="_blank" rel="noopener">All on Google Scholar</a></p></section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SHT 05 SERVICES -->
+      <section class="panel" id="services" data-title="Services" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+          <h2>What I can help with</h2>
+          <a class="cta" href="#contact">Start a project</a>
+        </div>
+        <div class="svc">
+          <section><span class="code">Consulting · Design</span><h3>Thermal &amp; fluids</h3>
+            <ul><li>Thermal design</li><li>Fluid system design</li><li>Two-phase design &amp; simulation</li><li>Engineering consulting</li></ul></section>
+          <section><span class="code">Analysis</span><h3>Simulation</h3>
+            <ul><li>Structural (FEA)</li><li>Thermal</li><li>Fluid (CFD)</li><li>Two-phase flow</li></ul></section>
+          <section><span class="code">Design for X</span><h3>DFx reviews</h3>
+            <ul><li><abbr title="Design for Manufacturing">DFM</abbr></li><li><abbr title="Design for Assembly">DFA</abbr></li><li><abbr title="Design for Reliability">DFR</abbr></li><li><abbr title="Design for Cost">DFC</abbr></li></ul></section>
+          <section><span class="code">Make it</span><h3>Manufacturing</h3>
+            <ul><li>CNC machining</li><li>Injection molding</li><li>3D printing</li><li>Sheet metal forming</li></ul></section>
+          <section><span class="code">Packaging</span><h3>Power semiconductors</h3>
+            <ul><li>Device package design</li><li>Warpage &amp; reliability</li><li>Assembly yield &amp; NPI</li><li>Heat sinks &amp; TIMs</li></ul></section>
+          <section><span class="code">Careers</span><h3>Engineers' careers</h3>
+            <ul><li>Resume writing</li><li>Mock interviews</li></ul></section>
+        </div>
+      </section>
+
+      <!-- SHT 06 CONTACT -->
+      <section class="panel" id="contact" data-title="Contact" hidden>
+        <div class="contact">
+          <div style="display:grid;gap:14px">
+            <h1>Send a request for quote.</h1>
+            <p class="muted">Consulting, a design review, a part to make, or a resume to sharpen. Fill the form and it opens an email to me, ready to send.</p>
+            <div class="send"><a class="btn ghost" href="mailto:psulav@berkeley.edu">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/sulav-parajuli/" target="_blank" rel="noopener">LinkedIn</a></div>
+          </div>
+          <form id="cform" novalidate>
+            <div class="row2">
+              <label for="cname">Name<input id="cname" name="name" autocomplete="name" placeholder="Bikash"></label>
+              <label for="corg">Company<input id="corg" name="org" autocomplete="organization" placeholder="Drona Tech (optional)"></label>
+            </div>
+            <label for="ctopic">Topic
+              <select id="ctopic" name="topic">
+                <option>Consulting</option>
+                <option>Thermal / fluid design</option>
+                <option>Semiconductor packaging</option>
+                <option>Simulation (FEA / CFD / two-phase)</option>
+                <option>DFM / DFA / DFR / DFC review</option>
+                <option>Manufacturing (CNC, molding, 3D printing, sheet metal)</option>
+                <option>Resume writing / mock interview</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label for="cmsg">Message<textarea id="cmsg" name="message" placeholder="What are you building, and where are you stuck?"></textarea></label>
+            <div class="send">
+              <a class="btn" id="sendLink" href="mailto:psulav@berkeley.edu">Open email ↗</a>
+              <span class="hint" id="sendHint">Opens your mail app with this message filled in.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <dl class="tb" aria-label="Title block">
+      <div><dt>Drawn by</dt><dd>S. Parajuli</dd></div>
+      <div><dt>Title</dt><dd id="tbTitle">About &amp; interests</dd></div>
+      <div><dt>Sheet</dt><dd id="tbSheet">01 / 06</dd></div>
+      <div><dt>Scale</dt><dd>1 : 1</dd></div>
+      <div class="opt"><dt>Rev</dt><dd class="red">A</dd></div>
+      <div class="opt"><dt>Cursor (mm)</dt><dd id="tbXY">X —  Y —</dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+(() => {
+  const order = ["about", "projects", "now", "work", "services", "contact"];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let current = null;
+
+  function show(id) {
+    if (!order.includes(id)) id = "about";
+    if (id === current) return;
+    current = id;
+    $$(".panel").forEach(p => p.hidden = p.id !== id);
+    $$("#tabs a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    const p = document.getElementById(id);
+    $("#tbTitle").textContent = p.dataset.title;
+    $("#tbSheet").textContent = String(order.indexOf(id) + 1).padStart(2, "0") + " / 06";
+    if (id === "now") drawWafer();
+  }
+  function go(id) { if (location.hash !== "#" + id) location.hash = id; else show(id); }
+  addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+    const i = order.indexOf(current);
+    if (e.key === "ArrowRight") go(order[(i + 1) % 6]);
+    else if (e.key === "ArrowLeft") go(order[(i + 5) % 6]);
+    else if (/^[1-6]$/.test(e.key)) go(order[+e.key - 1]);
+  });
+
+  /* theme toggle */
+  $("#themeBtn").addEventListener("click", () => {
+    const root = document.documentElement;
+    if (root.dataset.sheet === "vellum") delete root.dataset.sheet; else root.dataset.sheet = "vellum";
+    try { localStorage.setItem("sheet", root.dataset.sheet || "blueprint"); } catch (_) {}
+    if (current === "now") drawWafer();
+  });
+  try { if (localStorage.getItem("sheet") === "vellum") document.documentElement.dataset.sheet = "vellum"; } catch (_) {}
+
+  /* crosshair + cursor readout */
+  const inner = $("#inner"), cx = $("#cx"), cy = $("#cy"), xy = $("#tbXY");
+  if (matchMedia("(pointer: fine)").matches) {
+    inner.addEventListener("pointermove", e => {
+      const r = inner.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      cx.style.top = y + "px"; cy.style.left = x + "px";
+      inner.classList.add("tracking");
+      xy.textContent = `X ${(x * 0.2646).toFixed(1).padStart(5, " ")}  Y ${(y * 0.2646).toFixed(1).padStart(5, " ")}`;
+    });
+    inner.addEventListener("pointerleave", () => { inner.classList.remove("tracking"); xy.textContent = "X —  Y —"; });
+  }
+
+  /* about: flow diagram */
+  const notes = {
+    p: "Physics sets the limits: forces, heat, flow.",
+    m: "Maths turns the limits into numbers I can design to.",
+    c: "Material chemistry decides what can actually be built.",
+    core: "Strip a problem to what must be true, then rebuild it.",
+    o1: "Better performance in the environment it is built for.",
+    o2: "Reliable over its whole service life.",
+    o3: "Every dollar of cost justified by what it buys.",
+    o4: "Easier to manufacture, assemble and use."
+  };
+  const links = { p: ["p"], m: ["m"], c: ["c"], core: ["p", "m", "c", "o1", "o2", "o3", "o4"], o1: ["o1"], o2: ["o2"], o3: ["o3"], o4: ["o4"] };
+  const note = $("#flowNote");
+  $$(".flow .node").forEach(n => {
+    const on = () => {
+      const k = n.dataset.n;
+      $$(".flow .wire").forEach(w => w.classList.toggle("lit", links[k].includes(w.dataset.w)));
+      $$(".flow .node").forEach(m => m.classList.toggle("lit", m === n));
+      note.textContent = notes[k];
+    };
+    n.addEventListener("pointerenter", on); n.addEventListener("focus", on);
+  });
+
+  /* projects list */
+  const A = 'marker-end="url(#ahr)"';
+  const figs = {
+    cond: `<rect x="70" y="150" width="130" height="34" class="fig-fill"/><text class="fig-t" x="135" y="171" text-anchor="middle">EVAPORATOR</text>
+      <rect x="85" y="184" width="100" height="16" class="fig-fill"/><text class="fig-t" x="135" y="196" text-anchor="middle">CHIP 340 W</text>
+      <path d="M135 150 V60 H400" class="fig-red" ${A}/><text class="fig-tr" x="170" y="52">R245fa VAPOR</text>
+      <rect x="402" y="40" width="34" height="130" class="fig-fill"/>
+      ${Array.from({length:9},(_,i)=>`<circle cx="419" cy="${52+i*13.5}" r="4" class="fig-thin"/>`).join("")}
+      ${Array.from({length:7},(_,i)=>`<line x1="436" y1="${46+i*20}" x2="476" y2="${56+i*20}" class="fig-thin"/>`).join("")}
+      <text class="fig-t" x="402" y="30">9 PASSAGES</text><text class="fig-t" x="482" y="70">PLATE FINS</text>
+      <line x1="610" y1="110" x2="486" y2="110" class="fig-red" ${A}/><text class="fig-tr" x="500" y="100">AIR 6.5 m/s, 20 °C</text>
+      <path d="M419 170 V200 H210" class="fig-thin" ${A}/><text class="fig-t" x="250" y="216">LIQUID RETURN, NO COMPRESSOR</text>
+      <text class="fig-tr" x="20" y="232">CHIP HELD BELOW 55 °C</text>`,
+    runner: (()=>{let b="";for(let i=0;i<13;i++){const a=i*2*Math.PI/13,c=Math.cos,s=Math.sin;const x1=320+30*c(a),y1=125+30*s(a),x2=320+100*c(a+.7),y2=125+100*s(a+.7),qx=320+80*c(a+.15),qy=125+80*s(a+.15);b+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" class="fig-ink"/>`;}
+      return `<circle cx="320" cy="125" r="104" class="fig-thin"/><circle cx="320" cy="125" r="28" class="fig-fill"/>${b}
+      <text class="fig-t" x="20" y="60">NET HEAD 90.8 m → 49.2 m</text><text class="fig-t" x="20" y="78">Q 92.4 m³/s · 187.5 rpm</text>
+      <text class="fig-t" x="450" y="60">η AT DESIGN HEAD 94.2%</text><text class="fig-t" x="450" y="78">η AT HALF HEAD 86.3%</text><text class="fig-tr" x="450" y="96">η WITH +5° LEAN 90.9%</text>
+      <text class="fig-t" x="20" y="212">SAME OUTER DIAMETER</text>`;})(),
+    hx: `<rect x="110" y="70" width="420" height="110" rx="20" class="fig-fill"/>
+      ${[95,115,135,155].map(y=>`<line x1="110" y1="${y}" x2="530" y2="${y}" class="fig-thin"/>`).join("")}
+      <path d="${(()=>{let d="M120 175";for(let x=120;x<=520;x+=4)d+=` L${x} ${(125+50*Math.sin((x-120)/32)).toFixed(1)}`;return d;})()}" class="fig-red"/>
+      <line x1="150" y1="30" x2="150" y2="68" class="fig-thin" ${A}/><text class="fig-t" x="160" y="40">HOT OIL IN</text>
+      <line x1="490" y1="184" x2="490" y2="222" class="fig-thin" ${A}/><text class="fig-t" x="500" y="215">COOLED OIL OUT</text>
+      <line x1="40" y1="125" x2="106" y2="125" class="fig-thin" ${A}/><text class="fig-t" x="20" y="115">WATER</text>
+      <text class="fig-tr" x="190" y="60">NEW HELICAL BAFFLE</text>
+      <text class="fig-t" x="150" y="210">EXISTING SHELL AND TUBES KEPT</text>`,
+    evap: `<rect x="60" y="40" width="520" height="30" class="fig-fill"/>
+      ${Array.from({length:19},(_,i)=>`<line x1="${86+i*26}" y1="40" x2="${86+i*26}" y2="70" class="fig-thin"/>`).join("")}
+      <path d="${(()=>{let d="M60 55";for(let x=60;x<=580;x+=6)d+=` L${x} ${(55+9*Math.sin((x-60)/6)).toFixed(1)}`;return d;})()}" class="fig-thin" stroke-dasharray="2 2"/>
+      ${[0,4,8,12,16].map(i=>`<line x1="${73+i*26}" y1="18" x2="${73+i*26}" y2="38" class="fig-red" ${A}/>`).join("")}
+      <text class="fig-tr" x="200" y="14">LITHIUM FROM REACTOR, 1450 K</text>
+      <text class="fig-t" x="60" y="86">POTASSIUM IN →  20 SEGMENTS, TWISTED-TAPE INSERT  → VAPOR OUT</text>
+      <line x1="60" y1="225" x2="580" y2="225" class="fig-ink"/><line x1="60" y1="225" x2="60" y2="105" class="fig-ink"/>
+      <text class="fig-t" x="66" y="116">QUALITY x = 1</text><text class="fig-t" x="470" y="242">TUBE LENGTH</text>
+      <path d="M60 225 C180 220 280 160 360 128 S520 112 580 110" class="fig-red"/>`,
+    vortex: (()=>{
+      const sp=(cx,cy,r,dir)=>{let d="";for(let k=0;k<=36;k++){const a=k/36*Math.PI*3.2*dir,rr=r*(1-k/40);d+=(k?" L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}" class="fig-thin"/>`;};
+      const lane=(y,plate,r,start)=>`<circle cx="70" cy="${y}" r="20" class="fig-fill"/>${plate?`<line x1="90" y1="${y}" x2="150" y2="${y}" class="fig-red" stroke-width="3"/>`:""}
+        <g class="drift">${[0,1,2,3].map(i=>sp(start+i*52,y+(i%2?14:-14),r,i%2?1:-1)).join("")}</g>`;
+      const plot=(y,tRes)=>{let d="";for(let x=0;x<=150;x+=2){const t=x/150*1.6,amp=Math.min(1,Math.exp((t-tRes)*3))*16;d+=(x?" L":"M")+(460+x)+" "+(y+amp*Math.sin(t*28)).toFixed(1);}const rx=460+tRes/1.6*150;return `<line x1="460" y1="${y}" x2="612" y2="${y}" class="fig-thin"/><path d="${d}" class="fig-ink"/><line x1="${rx}" y1="${y-34}" x2="${rx}" y2="${y+22}" class="fig-red" stroke-dasharray="3 2"/><text class="fig-tr" x="${rx+4}" y="${y-26}">${tRes.toFixed(1)} s</text>`;};
+      return `<text class="fig-t" x="20" y="22">WITHOUT SPLITTER: STRONG ALTERNATING VORTICES SHAKE THE STRUCTURE</text>${lane(68,false,16,120)}${plot(68,0.6)}
+        <line x1="20" y1="125" x2="620" y2="125" class="fig-thin" stroke-dasharray="2 4"/>
+        <text class="fig-t" x="20" y="146">WITH 1 m SPLITTER PLATE: VORTICES FORM LATER AND WEAKER</text>${lane(192,true,11,200)}${plot(192,1.0)}
+        <text class="fig-t" x="460" y="242">SIDE FORCE (LIFT) VS TIME</text>
+        <line x1="10" y1="100" x2="44" y2="100" class="fig-thin" ${A}/><text class="fig-t" x="10" y="94">WIND</text>`;})()
+  };
+  const P = [null,
+    { t: "Francis turbine runner", f: "runner", cap: "FIG. 2.2 · Runner plan view, schematic",
+      x: "Runner design for the 439 MW Betan Karnali hydropower project, whose net head could drop by half. I built a MATLAB design tool using the Bovet method and ran ANSYS CFX on the 3D blade. Increasing the blade lean by 5° recovered efficiency at the reduced head without changing the runner diameter. Published at the 10th IOE Graduate Conference.",
+      link: "https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-043-10062.pdf",
+      s: [["Published", "IOEGC 10, 2021"], ["Result", "86.3% → 90.9% at half head"], ["Tools", "MATLAB · ANSYS CFX"]] },
+    { t: "Passive two-phase condenser", f: "cond", cap: "FIG. 2.3 · Remote heat sink loop, schematic",
+      x: "Team project for UC Berkeley's two-phase heat transfer course. A remote heat sink for a 340 W microprocessor module: R245fa boils in an evaporator clamped to the chip, condenses in an air-cooled flat tube with nine parallel passages and brazed plate fins, and returns as liquid with no compressor. We modeled the condenser segment by segment and swept the evaporator pressure to balance boiling at the chip against condensing at the fins.",
+      s: [["Context", "UC Berkeley, ME 258"], ["Result", "226.9 kPa, 0.60 m condenser"], ["Tools", "Python · two-phase models"]] },
+    { t: "Potassium boiler", f: "evap", cap: "FIG. 2.4 · Boiler tube and vapor quality",
+      x: "Team final project for UC Berkeley ME 258. A boiler for a potassium Rankine cycle that turns heat from a space nuclear reactor into power. Liquid lithium from the reactor flows across six tubes where potassium boils, and twisted-tape inserts swirl the flow to keep liquid on the wall in microgravity. We modeled the boiler as 20 segments and searched tube diameter, length and lithium flow for the most heat within the pressure-drop limit.",
+      s: [["Context", "UC Berkeley, ME 258"], ["Result", "≈207 kW limit found vs 250 kW goal"], ["Tools", "Python · Chen correlation"]] },
+    { t: "Vortex splitter plate", f: "vortex", cap: "FIG. 2.5 · Wake with and without splitter, schematic",
+      x: "Wind flowing past a tall structure sheds swirls from alternate sides, pushing it back and forth. If that push lines up with the structure's natural frequency it can resonate. A transient 2D ANSYS Fluent study showed that a 1 m splitter plate behind the structure calms the wake, lowers drag and delays the onset of resonance.",
+      s: [["Method", "Transient 2D CFD"], ["Result", "Resonance 0.6 s → 1.0 s"], ["Tools", "ANSYS Fluent"]] },
+    { t: "Helical-baffle heat exchanger", f: "hx", cap: "FIG. 2.6 · Shell and tube retrofit, schematic",
+      x: "Rehabilitation study at a 15 MW hydropower plant, one of Nepal's oldest. Despite regular maintenance, the oil cooling the bearings and the runner and guide vane servomotors ran out of range. We opened the shell-and-tube cooler and found ten years of oil deposits on the tubes. Instead of buying a new unit, I proposed fitting helical baffles around the existing tube bundle so the oil swirls and mixes, and checked the design in ANSYS.",
+      s: [["Context", "Plant rehabilitation study"], ["Result", "75% effectiveness, 2% fade vs 14%"], ["Tools", "ANSYS"]] }
+  ];
+  $$("#plist button").forEach(b => b.addEventListener("click", () => {
+    $$("#plist button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    const i = +b.dataset.p, real = i === 0;
+    $("#pd0").hidden = !real; $("#pdX").hidden = real;
+    if (real) return;
+    const d = P[i];
+    $("#pxFig").innerHTML = `<defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker></defs>` + figs[d.f];
+    $("#pxFig").setAttribute("aria-label", d.t + " schematic");
+    $("#pxCap").textContent = d.cap;
+    $("#pxTitle").textContent = d.t;
+    $("#pxText").textContent = d.x;
+    $("#pxLink").hidden = !d.link; if (d.link) $("#pxLink a").href = d.link;
+    $("#pxSpecs").innerHTML = d.s.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  }));
+
+  /* projects: animated water, pedal-driven floater moving to the trash */
+  const water = $("#water"), boat = $("#boat"), trashG = $("#trash"), spokes = $("#spokes"), crank = $("#crank"), leg = $("#leg"), counter = $("#collected");
+  const NS = "http://www.w3.org/2000/svg";
+  const waveY = (x, t) => 150 + Math.sin(x / 38 + t * 1.6) * 3.2 + Math.sin(x / 17 - t * 2.3) * 1.4;
+  const trash = [300, 352, 410, 466, 540].map((x, i) => {
+    const r = document.createElementNS(NS, i % 2 ? "rect" : "circle");
+    if (i % 2) { r.setAttribute("width", 10); r.setAttribute("height", 7); } else r.setAttribute("r", 4.5);
+    r.setAttribute("fill", "none"); r.setAttribute("stroke", "var(--red)"); r.setAttribute("stroke-width", "1.5");
+    trashG.appendChild(r);
+    return { el: r, x, rect: !!(i % 2), got: false };
+  });
+  let bx = reduce ? 120 : -60, last = 0;
+  function frame(ms) {
+    const t = reduce ? 0 : ms / 1000, dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms;
+    if (current === "projects" && !$("#pd0").hidden) {
+      let d = "M0 250 L0 " + waveY(0, t).toFixed(1);
+      for (let x = 10; x <= 640; x += 10) d += " L" + x + " " + waveY(x, t).toFixed(1);
+      water.setAttribute("d", d + " L640 250 Z");
+      if (!reduce) bx += 34 * dt;
+      if (bx > 660) { bx = -260; trash.forEach(o => { o.got = false; o.el.style.display = ""; }); }
+      const bob = waveY(bx + 95, t) - 150;
+      boat.setAttribute("transform", `translate(${bx.toFixed(1)} ${bob.toFixed(2)})`);
+      const a = t * 4, cx = 92 + 8 * Math.sin(a), cy = 108 - 8 * Math.cos(a);
+      crank.setAttribute("x2", cx.toFixed(1)); crank.setAttribute("y2", cy.toFixed(1));
+      leg.setAttribute("d", `M82 82 L${(90 + 6 * Math.sin(a)).toFixed(1)} ${(94 - 4 * Math.cos(a)).toFixed(1)} L${cx.toFixed(1)} ${cy.toFixed(1)}`);
+      spokes.innerHTML = [0, 1, 2, 3, 4, 5].map(k => { const q = -a * .6 + k * Math.PI / 3; return `<line x1="-6" y1="150" x2="${(-6 + 20 * Math.cos(q)).toFixed(1)}" y2="${(150 + 20 * Math.sin(q)).toFixed(1)}" class="fig-ink"/>`; }).join("");
+      let n = 0;
+      trash.forEach(o => {
+        if (!o.got && bx + 226 >= o.x) { o.got = true; o.el.style.display = "none"; }
+        if (o.got) { n++; return; }
+        const y = waveY(o.x, t) - 3;
+        if (o.rect) { o.el.setAttribute("x", o.x - 5); o.el.setAttribute("y", y - 3); }
+        else { o.el.setAttribute("cx", o.x); o.el.setAttribute("cy", y); }
+      });
+      counter.textContent = `COLLECTED ${n} / 5`;
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* now: wafer map */
+  const cv = $("#wafer"), ctx = cv.getContext("2d"), readout = $("#readout");
+  const N = 15, R = 360, C = 380, pitch = (2 * R) / N;
+  let hover = null;
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function inWafer(i, j) {
+    const x0 = C - R + i * pitch, y0 = C - R + j * pitch;
+    return [[x0, y0], [x0 + pitch, y0], [x0, y0 + pitch], [x0 + pitch, y0 + pitch]].every(([x, y]) => Math.hypot(x - C, y - C) < R - 6) && y0 + pitch < C + R - 30;
+  }
+  function drawWafer() {
+    const ink = css("--ink"), ink2 = css("--ink-2"), red = css("--red"), redSoft = css("--red-soft"), paper = css("--paper");
+    ctx.clearRect(0, 0, 760, 760);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2);
+    ctx.fillStyle = paper; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.clip();
+    // flat
+    ctx.fillStyle = ink; ctx.globalAlpha = .08; ctx.fillRect(0, C + R - 22, 760, 40); ctx.globalAlpha = 1;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      if (!inWafer(i, j)) continue;
+      const x = C - R + i * pitch, y = C - R + j * pitch;
+      const h = hover && hover[0] === i && hover[1] === j;
+      if (h) { ctx.fillStyle = redSoft; ctx.fillRect(x, y, pitch, pitch); }
+      ctx.strokeStyle = h ? red : ink2; ctx.lineWidth = h ? 3 : 1;
+      ctx.strokeRect(x + 3, y + 3, pitch - 6, pitch - 6);
+    }
+    ctx.restore();
+    ctx.strokeStyle = ink; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(C - 120, C + R - 22); ctx.lineTo(C + 120, C + R - 22); ctx.stroke();
+    // centre mark
+    ctx.strokeStyle = red; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(C - 14, C); ctx.lineTo(C + 14, C); ctx.moveTo(C, C - 14); ctx.lineTo(C, C + 14); ctx.stroke();
+  }
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect(), s = 760 / r.width;
+    const x = (e.clientX - r.left) * s, y = (e.clientY - r.top) * s;
+    const i = Math.floor((x - (C - R)) / pitch), j = Math.floor((y - (C - R)) / pitch);
+    const ok = i >= 0 && j >= 0 && i < N && j < N && inWafer(i, j);
+    const nh = ok ? [i, j] : null;
+    if (String(nh) !== String(hover)) {
+      hover = nh; drawWafer();
+      if (ok) {
+        const di = i - 7, dj = 7 - j, mm = 300 / N;
+        readout.textContent = `DIE (${di >= 0 ? "+" : ""}${di}, ${dj >= 0 ? "+" : ""}${dj}) · ${(di * mm).toFixed(0)} mm, ${(dj * mm).toFixed(0)} mm from centre`;
+      } else { readout.textContent = "WAFER Ø300 mm · hover a die"; }
+    }
+  });
+  cv.addEventListener("pointerleave", () => { hover = null; drawWafer(); readout.textContent = "WAFER Ø300 mm · hover a die"; });
+
+  /* contact: build the mailto link live */
+  const TO = "psulav@berkeley.edu";
+  const f = { name: $("#cname"), org: $("#corg"), topic: $("#ctopic"), msg: $("#cmsg") };
+  const link = $("#sendLink");
+  function build() {
+    const who = [f.name.value.trim(), f.org.value.trim()].filter(Boolean).join(", ");
+    const subject = `[Portfolio] ${f.topic.value}${who ? " from " + who : ""}`;
+    const body = `${f.msg.value.trim() || "Hi Sulav,"}\n\n${who ? "From: " + who : ""}`.trim();
+    link.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  Object.values(f).forEach(el => el.addEventListener("input", build));
+  build();
+  $("#cform").addEventListener("submit", e => { e.preventDefault(); link.click(); });
+  link.addEventListener("click", () => { $("#sendHint").textContent = "If no mail app opened, use the Email me button."; });
+
+  show(location.hash.slice(1));
+})();
+</script>
+
+</body>
+</html>
