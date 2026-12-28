@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RqOXeUUlPIIKvF+oliY7n3vKknXiMDv6KEaZE/0jv5E='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IqqRokQNgL1uHgKUHSaNsvjYYnZnW77aP3/0LHcjGtA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2b48">
@@ -260,6 +260,13 @@ p { margin: 0; max-width: 64ch; }
 .svc li::before { content: "+"; font-family: var(--font-mono); color: var(--ink-2); font-size: 12px; }
 .svc abbr { text-decoration: none; border-bottom: 1px dotted var(--ink-2); cursor: help; }
 .cta { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--font-display); text-transform: uppercase; letter-spacing: .06em; padding: 9px 14px; border: 1.5px solid var(--ink); text-decoration: none; width: fit-content; }
+.paper { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; border: 1.5px solid var(--red); background: var(--red-soft); color: var(--ink); text-decoration: none; }
+.paper span { display: grid; gap: 3px; padding: 10px 14px; min-width: 0; }
+.paper small { font: 500 12px var(--font-mono); color: var(--red); }
+.paper b { font: 600 17px/1.2 var(--font-display); }
+.paper i { font-style: normal; font-size: 13px; color: var(--ink-2); }
+.paper strong { display: grid; place-items: center; padding: 10px 18px; background: var(--red); color: var(--paper); font: 700 16px var(--font-display); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.paper:hover strong { background: var(--ink); }
 .cta:hover { background: var(--ink); color: var(--paper); }
 
 /* contact */
@@ -306,6 +313,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .fig-fill { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
 .fig-water { fill: var(--water); stroke: none; }
 .fig-t { fill: var(--ink-2); font: 400 11px var(--font-mono); }
+.fig-b { fill: var(--ink); font: 700 13px var(--font-mono); }
 .fig-tr { fill: var(--red); font: 500 11px var(--font-mono); }
 
 .plist .grp { font: 500 10px var(--font-mono); color: var(--red); text-transform: uppercase; letter-spacing: .1em; padding: 6px 2px 0; }
@@ -361,6 +369,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   .tabs a { grid-template-columns: minmax(0, 1fr); padding: 9px 10px 8px; gap: 0; text-align: center; }
   .tabs a .no { display: none; }
   .tabs a .lbl { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fscroll { overflow-x: auto; }
+  .fscroll.wide svg { min-width: 600px; }
+  .paper { grid-template-columns: minmax(0, 1fr); }
   .figure .cap { position: static; display: block; padding: 4px 10px 6px; }
   .work .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .tabs a[aria-current="page"]::before { left: 10px; right: 10px; top: auto; bottom: 0; width: auto; height: 3px; }
@@ -493,7 +504,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
             <li><button type="button" data-p="1" aria-pressed="false"><span class="t">Francis turbine runner</span><span class="s">IOE Graduate Conference</span></button></li>
             <li class="grp">Academic</li>
             <li><button type="button" data-p="2" aria-pressed="false"><span class="t">Passive two-phase condenser</span><span class="s">UC Berkeley, ME 258</span></button></li>
-            <li><button type="button" data-p="3" aria-pressed="false"><span class="t">Potassium boiler</span><span class="s">UC Berkeley, ME 258</span></button></li>
+            <li><button type="button" data-p="3" aria-pressed="false"><span class="t">Potassium boiler for space nuclear power</span><span class="s">UC Berkeley, ME 258</span></button></li>
             <li><button type="button" data-p="4" aria-pressed="false"><span class="t">Vortex splitter plate</span><span class="s">Flow-induced vibration</span></button></li>
             <li class="grp">Industry study</li>
             <li><button type="button" data-p="5" aria-pressed="false"><span class="t">Helical-baffle heat exchanger</span><span class="s">Plant rehabilitation</span></button></li>
@@ -540,10 +551,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           </div>
 
           <div class="pdetail" id="pdX" hidden>
-            <div class="figure"><svg viewBox="0 0 640 250" id="pxFig" role="img"></svg><span class="cap" id="pxCap"></span></div>
+            <div class="figure"><div class="fscroll"><svg viewBox="0 0 640 250" id="pxFig" role="img"></svg></div><span class="cap" id="pxCap"></span></div>
             <h2 id="pxTitle"></h2>
+            <div id="pxLink" hidden><a class="paper" target="_blank" rel="noopener" href="#"><span><small>Published paper</small><b>Design and simulation of Francis turbine runner for Betan Karnali Hydroelectric Project</b><i>10th IOE Graduate Conference, 2021</i></span><strong>Read the paper ↗</strong></a></div>
             <p class="muted" id="pxText"></p>
-            <p id="pxLink" hidden><a class="cta" target="_blank" rel="noopener" href="#">Read the paper</a></p>
             <dl class="specs" id="pxSpecs"></dl>
           </div>
         </div>
@@ -553,11 +564,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
       <section class="panel" id="now" data-title="Working on now" hidden>
         <div class="now">
           <div style="display:grid;gap:16px">
-            <h1>Next-gen stealth tech</h1>
-            <p class="lede">Innovating next-generation technology for the semiconductor ecosystem.</p>
-            <p class="muted">It is an idea I am working through on my own, from first principles, before talking to anyone about it. The goal is to give it a real shape by Q1 2027.</p>
+            <h1>Next Gen Tech</h1>
+            <p class="lede">Looking to innovate next-generation technology in semiconductors.</p>
+            <p class="muted">It is an idea I am working through on my own, from first principles, before talking to anyone about it. The goal is to understand the real need more deeply each day.</p>
             <ol class="pipeline" id="pipeline" aria-label="Roadmap">
-              <li class="on">Idea</li><li>First principles</li><li>Proof of concept</li><li>Real shape, Q1 2027</li>
+              <li class="on">Idea</li><li>First principles</li><li>Proof of concept</li>
             </ol>
           </div>
           <div class="wafer-wrap">
@@ -749,38 +760,94 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   /* projects list */
   const A = 'marker-end="url(#ahr)"';
   const figs = {
-    cond: `<rect x="70" y="150" width="130" height="34" class="fig-fill"/><text class="fig-t" x="135" y="171" text-anchor="middle">EVAPORATOR</text>
-      <rect x="85" y="184" width="100" height="16" class="fig-fill"/><text class="fig-t" x="135" y="196" text-anchor="middle">CHIP 340 W</text>
-      <path d="M135 150 V60 H400" class="fig-red" ${A}/><text class="fig-tr" x="170" y="52">R245fa VAPOR</text>
-      <rect x="402" y="40" width="34" height="130" class="fig-fill"/>
-      ${Array.from({length:9},(_,i)=>`<circle cx="419" cy="${52+i*13.5}" r="4" class="fig-thin"/>`).join("")}
-      ${Array.from({length:7},(_,i)=>`<line x1="436" y1="${46+i*20}" x2="476" y2="${56+i*20}" class="fig-thin"/>`).join("")}
-      <text class="fig-t" x="402" y="30">9 PASSAGES</text><text class="fig-t" x="482" y="70">PLATE FINS</text>
-      <line x1="610" y1="110" x2="486" y2="110" class="fig-red" ${A}/><text class="fig-tr" x="500" y="100">AIR 6.5 m/s, 20 °C</text>
-      <path d="M419 170 V200 H210" class="fig-thin" ${A}/><text class="fig-t" x="250" y="216">LIQUID RETURN, NO COMPRESSOR</text>
-      <text class="fig-tr" x="20" y="232">CHIP HELD BELOW 55 °C</text>`,
+    cond: (()=>{
+      const T=(x,y,s,c="",a="")=>`<text class="fig-t${c}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+      const pt=(x,y,n,dx,dy)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="var(--ink)"/><text x="${x+dx}" y="${y+dy}" class="fig-b" text-anchor="middle">${n}</text>`;
+      const coil="M168 48 H392 a14 14 0 0 1 0 28 H198 a14 14 0 0 0 0 28 H392 a14 14 0 0 1 0 28 H198 a14 14 0 0 0 0 28 H418";
+      const fins=Array.from({length:41},(_,i)=>`M${195+i*5} 34 V174`).join(" ");
+      const tube=y=>`<path d="M464 ${y} L546 ${y-38} H606 a6 6 0 0 1 4 11 L528 ${y+13} H464 z" class="fig-fill"/><rect x="457" y="${y}" width="76" height="13" rx="6.5" class="fig-fill"/>${Array.from({length:9},(_,i)=>`<circle cx="${463+i*8}" cy="${y+6.5}" r="2.3" class="fig-thin"/>`).join("")}`;
+      const wave=(y,h)=>{let d=`M462 ${y} V${y-h} H528 V${y}`;for(let i=0;i<12;i++){const x=528+i*6.6,b=y-i*3.05,n=i%2;d+=n?` M${x} ${b-h} V${b} l6.6 -3.05`:` M${x} ${b} V${b-h} l6.6 -3.05`;}
+        return `<path d="M462 ${y} V${y-h} L541 ${y-h-36.6} H607 V${y-36.6} L528 ${y} z" fill="var(--paper)"/><path d="${d} M462 ${y-h} L541 ${y-h-36.6} H607 M528 ${y-h} L607 ${y-h-36.6}" class="fig-thin"/>`;};
+      return `<path d="${fins}" stroke="var(--ink-2)" stroke-width=".8" opacity=".75"/>
+      <path d="${coil}" fill="none" stroke="var(--ink)" stroke-width="11"/><path d="${coil}" fill="none" stroke="var(--paper)" stroke-width="8"/>
+      <path d="M80 204 V48 H168" class="fig-red" ${A}/>
+      ${pt(80,196,2,-10,4)}${pt(168,48,3,0,16)}${T(168,38,"INLET","","middle")}${T(88,70,"20 cm LINE")}${T(88,85,"R245fa VAPOR","r")}
+      <path d="M195 20 H226" class="fig-thin" ${A}/><line x1="195" y1="15" x2="195" y2="30" class="fig-thin"/>${T(231,24,"z")}
+      ${T(252,24,"AIR 6.5 m/s, 20 °C, THROUGH FINS","r")}
+      <path d="M150 110 H190 M150 126 H190" class="fig-thin"/><path d="M160 94 V109" class="fig-thin" ${A}/><path d="M160 142 V127" class="fig-thin" ${A}/>${T(146,122,"L","","end")}<text class="fig-t" x="146" y="125" style="font-size:8px">f</text>
+      ${T(292,188,"CONDENSER, PLATE FINS","","middle")}
+      <path d="M418 160 H436 V222" class="fig-thin" ${A}/>${pt(418,160,4,0,16)}${T(412,150,"OUTLET","","start")}${T(442,206,"20 cm LINE")}
+      <rect x="404" y="224" width="64" height="52" class="fig-fill"/><rect x="405" y="250" width="62" height="25" fill="var(--water)"/><line x1="404" y1="250" x2="468" y2="250" class="fig-thin"/>${T(436,290,"SEPARATOR","","middle")}
+      <path d="M404 236 H146" class="fig-red" ${A}/>${T(275,230,"LEFTOVER VAPOR","r","middle")}
+      <path d="M404 264 H276" class="fig-thin" ${A}/><circle cx="260" cy="264" r="15" class="fig-fill"/><path d="M252 254 L272 264 L252 274 z" class="fig-thin" transform="rotate(180 260 264)"/><path d="M245 264 H146" class="fig-thin" ${A}/>
+      ${pt(320,264,5,0,-8)}${pt(196,264,1,0,-8)}${T(260,293,"PUMP","","middle")}${T(362,259,"LIQUID","","middle")}
+      <rect x="26" y="206" width="118" height="70" class="fig-fill"/><rect x="34" y="214" width="102" height="54" class="fig-fill"/><rect x="35" y="242" width="100" height="25" fill="var(--water)"/><line x1="34" y1="242" x2="136" y2="242" class="fig-thin"/>
+      ${T(85,233,"P<tspan dy='3' font-size='8'>ev</tspan><tspan dy='-3'> 226.9 kPa</tspan>","r","middle")}${T(85,259,"R245fa","","middle")}${T(90,200,"EVAPORATOR")}
+      <rect x="45" y="276" width="80" height="10" class="fig-red"/><path d="${Array.from({length:13},(_,i)=>`M${47+i*6} 286 l6 -10`).join(" ")}" class="fig-red" style="stroke-width:.8"/><line x1="10" y1="287" x2="166" y2="287" class="fig-ink"/><path d="${Array.from({length:15},(_,i)=>`M${12+i*10} 295 l8 -8`).join(" ")}" class="fig-thin"/>
+      ${T(10,312,"MICROPROCESSOR CHIP MODULE")}${T(10,327,"6.0 × 6.0 cm, 340 W")}${T(10,342,"HELD AT 55 °C","r")}
+      ${wave(176,26)}${tube(149)}
+      ${wave(149,26)}${tube(110)}${wave(110,24)}
+      ${T(536,196,"CORE ASSEMBLY","","middle")}
+      <rect x="286" y="322" width="222" height="30" rx="15" class="fig-fill"/>${Array.from({length:9},(_,i)=>`<circle cx="${301+i*24}" cy="337" r="9" class="fig-ink"/>`).join("")}
+      <path d="M286 304 V318 M508 304 V318" class="fig-thin"/><path d="M368 310 H288" class="fig-thin" ${A}/><path d="M426 310 H506" class="fig-thin" ${A}/>${T(397,314,"37.0 mm","","middle")}
+      <path d="M268 322 H282 M268 352 H282" class="fig-thin"/><path d="M274 308 V321" class="fig-thin" ${A}/><path d="M274 366 V353" class="fig-thin" ${A}/>${T(262,341,"5.0 mm","","end")}
+      ${T(520,332,"TUBE GEOMETRY")}${T(520,347,"9 ROUND PASSAGES")}${T(520,362,"Ø 3.0 mm")}`;})(),
     runner: (()=>{let b="";for(let i=0;i<13;i++){const a=i*2*Math.PI/13,c=Math.cos,s=Math.sin;const x1=320+30*c(a),y1=125+30*s(a),x2=320+100*c(a+.7),y2=125+100*s(a+.7),qx=320+80*c(a+.15),qy=125+80*s(a+.15);b+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" class="fig-ink"/>`;}
       return `<circle cx="320" cy="125" r="104" class="fig-thin"/><circle cx="320" cy="125" r="28" class="fig-fill"/>${b}
       <text class="fig-t" x="20" y="60">NET HEAD 90.8 m → 49.2 m</text><text class="fig-t" x="20" y="78">Q 92.4 m³/s · 187.5 rpm</text>
       <text class="fig-t" x="450" y="60">η AT DESIGN HEAD 94.2%</text><text class="fig-t" x="450" y="78">η AT HALF HEAD 86.3%</text><text class="fig-tr" x="450" y="96">η WITH +5° LEAN 90.9%</text>
       <text class="fig-t" x="20" y="212">SAME OUTER DIAMETER</text>`;})(),
-    hx: `<rect x="110" y="70" width="420" height="110" rx="20" class="fig-fill"/>
-      ${[95,115,135,155].map(y=>`<line x1="110" y1="${y}" x2="530" y2="${y}" class="fig-thin"/>`).join("")}
-      <path d="${(()=>{let d="M120 175";for(let x=120;x<=520;x+=4)d+=` L${x} ${(125+50*Math.sin((x-120)/32)).toFixed(1)}`;return d;})()}" class="fig-red"/>
-      <line x1="150" y1="30" x2="150" y2="68" class="fig-thin" ${A}/><text class="fig-t" x="160" y="40">HOT OIL IN</text>
-      <line x1="490" y1="184" x2="490" y2="222" class="fig-thin" ${A}/><text class="fig-t" x="500" y="215">COOLED OIL OUT</text>
-      <line x1="40" y1="125" x2="106" y2="125" class="fig-thin" ${A}/><text class="fig-t" x="20" y="115">WATER</text>
-      <text class="fig-tr" x="190" y="60">NEW HELICAL BAFFLE</text>
-      <text class="fig-t" x="150" y="210">EXISTING SHELL AND TUBES KEPT</text>`,
-    evap: `<rect x="60" y="40" width="520" height="30" class="fig-fill"/>
-      ${Array.from({length:19},(_,i)=>`<line x1="${86+i*26}" y1="40" x2="${86+i*26}" y2="70" class="fig-thin"/>`).join("")}
-      <path d="${(()=>{let d="M60 55";for(let x=60;x<=580;x+=6)d+=` L${x} ${(55+9*Math.sin((x-60)/6)).toFixed(1)}`;return d;})()}" class="fig-thin" stroke-dasharray="2 2"/>
-      ${[0,4,8,12,16].map(i=>`<line x1="${73+i*26}" y1="18" x2="${73+i*26}" y2="38" class="fig-red" ${A}/>`).join("")}
-      <text class="fig-tr" x="200" y="14">LITHIUM FROM REACTOR, 1450 K</text>
-      <text class="fig-t" x="60" y="86">POTASSIUM IN →  20 SEGMENTS, TWISTED-TAPE INSERT  → VAPOR OUT</text>
-      <line x1="60" y1="225" x2="580" y2="225" class="fig-ink"/><line x1="60" y1="225" x2="60" y2="105" class="fig-ink"/>
-      <text class="fig-t" x="66" y="116">QUALITY x = 1</text><text class="fig-t" x="470" y="242">TUBE LENGTH</text>
-      <path d="M60 225 C180 220 280 160 360 128 S520 112 580 110" class="fig-red"/>`,
+    hx: (()=>{
+      const T=(x,y,s,c="",a="")=>`<text class="fig-t${c}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+      const yc=140,R=52,p=66,x0=92,n=5;   // five turns, as in the ANSYS model
+      const W=9,xy=(q,dx)=>(x0+dx+p*q/(2*Math.PI)).toFixed(1)+" "+(yc-R*Math.cos(q)).toFixed(1);
+      const run=(k,h,dx)=>Array.from({length:19},(_,j)=>xy(2*Math.PI*k+Math.PI*(h+j/18),dx));
+      const band=h=>Array.from({length:n},(_,k)=>`M${run(k,h,0).join(" L")} L${run(k,h,W).reverse().join(" L")} z`).join(" ");
+      const oil=Array.from({length:n-1},(_,k)=>`<path d="M${run(k,0,W/2+p/2).slice(3,16).join(" L")}" class="fig-ink" stroke-dasharray="6 4" ${A}/>`).join("");
+      const tubes=[-36,-22,-8,8,22,36].map(d=>`<rect x="62" y="${yc+d-3}" width="372" height="6" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1"/>`).join("");
+      const dots=[[0,0],...Array.from({length:6},(_,i)=>[17*Math.cos(i*Math.PI/3),17*Math.sin(i*Math.PI/3)]),...Array.from({length:12},(_,i)=>[33*Math.cos(i*Math.PI/6+.26),33*Math.sin(i*Math.PI/6+.26)])].map(([x,y])=>`<circle cx="${(562+x).toFixed(1)}" cy="${(yc+y).toFixed(1)}" r="4.5" class="fig-thin"/>`).join("");
+      return `<path d="M62 80 H434 V200 H62 z" class="fig-fill"/><path d="M62 80 Q24 86 24 140 T62 200 M434 80 Q472 86 472 140 T434 200" class="fig-ink"/>
+      <path d="${band(1)}" fill="var(--red-soft)" stroke="var(--red)" stroke-dasharray="4 3"/>
+      ${tubes}
+      ${oil}<path d="${band(0)}" fill="var(--red)"/>
+      <path d="M78 80 V56 H98 V80 M398 80 V56 H418 V80" class="fig-fill"/>
+      <path d="M88 34 V74" class="fig-ink" ${A}/>${T(104,48,"HOT OIL IN")}<path d="M408 76 V34" class="fig-ink" ${A}/>${T(394,48,"COOLED OIL OUT","","end")}
+      ${T(248,68,"HELICAL BAFFLE WOUND AROUND THE TUBES","r","middle")}
+      <path d="M150 222 L166 178" class="fig-thin"/>${T(62,236,"EXISTING TUBES, COOLING WATER INSIDE")}<path d="M350 222 V201" class="fig-thin"/>${T(330,236,"EXISTING SHELL KEPT")}
+      <circle cx="562" cy="${yc}" r="60" class="fig-fill"/><circle cx="562" cy="${yc}" r="52" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.8"/>${dots}
+      <path d="M${562-43} ${yc+3} A43 43 0 0 1 ${562+43} ${yc-3}" class="fig-ink" stroke-dasharray="7 4" ${A}/><path d="M${562+43} ${yc+3} A43 43 0 0 1 ${562-43} ${yc-3}" class="fig-ink" stroke-dasharray="7 4" ${A}/>
+      ${T(562,68,"END VIEW","","middle")}${T(562,220,"OIL SPIRALS","","middle")}${T(562,235,"THROUGH THE BUNDLE","","middle")}`;})(),
+    evap: (()=>{
+      const T=(x,y,s,c="",a="")=>`<text class="fig-t${c}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+      const pump=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" class="fig-fill"/><path d="M${x+7} ${y-9} L${x-11} ${y} L${x+7} ${y+9} z" class="fig-thin"/>`;
+      const port=x=>`<rect x="${x-4}" y="211" width="8" height="14" class="fig-fill"/><rect x="${x-4}" y="285" width="8" height="14" class="fig-fill"/><path d="M${x} 318 V301" class="fig-red" ${A}/><path d="M${x} 210 V194" class="fig-thin" ${A}/>`;
+      const X=[104,132,160,188,292,320,348,376];
+      const six=[[500,258],[528,240],[528,276],[556,258],[584,240],[584,276]];
+      return `<rect x="24" y="40" width="82" height="50" class="fig-fill"/>${T(65,62,"NUCLEAR","","middle")}${T(65,76,"REACTOR","","middle")}
+      <rect x="222" y="40" width="70" height="50" class="fig-fill"/><line x1="257" y1="40" x2="257" y2="90" class="fig-thin" stroke-dasharray="4 3"/>${T(257,104,"BOILER","r","middle")}
+      <path d="M65 40 V18 H238 V38" class="fig-red" ${A}/>${T(150,13,"HOT LITHIUM, 1450 K","r","middle")}
+      <path d="M238 90 V118 H165" class="fig-thin" ${A}/>${pump(150,118)}<path d="M137 118 H65 V92" class="fig-thin" ${A}/>${T(150,145,"PUMP","","middle")}${T(164,62,"LITHIUM LOOP","","middle")}${T(164,76,"COOLS THE REACTOR","","middle")}
+      <path d="M284 40 V18 H506 V30" class="fig-red" ${A}/>${T(390,13,"POTASSIUM VAPOR","r","middle")}
+      <path d="M492 40 L534 22 V96 L492 78 z" class="fig-fill"/>${T(513,63,"TURBINE","","middle").replace('x="513"','x="513" style="font-size:9px"')}<path d="M534 59 H554" class="fig-red" ${A}/>${T(560,56,"POWER","r")}${T(560,70,"FOR SPACECRAFT").replace("<text ","<text textLength='76' ")}
+      <path d="M526 93 V118 H496" class="fig-thin" ${A}/><rect x="414" y="105" width="80" height="26" rx="13" class="fig-fill"/>${T(454,122,"CONDENSER","","middle")}
+      <path d="M414 118 H359" class="fig-thin" ${A}/>${pump(344,118)}<path d="M331 118 H284 V92" class="fig-thin" ${A}/>${T(344,145,"PUMP","","middle")}${T(384,62,"POTASSIUM RANKINE LOOP","","middle")}${T(384,76,"MAKES THE POWER","","middle")}
+      <line x1="10" y1="156" x2="630" y2="156" class="fig-thin" stroke-dasharray="2 4"/>${T(10,174,"BOILER DETAIL","r")}
+      <path d="M86 226 H206 l-7 14 14 14 -14 16 7 14 H86 z M274 226 H394 V284 H274 l7 -14 -14 -16 14 -14 z" class="fig-fill"/>
+      <path d="M86 226 L62 246 V264 L86 284 M394 226 L418 246 V264 L394 284" class="fig-fill"/><path d="M86 224 V286 M394 224 V286" stroke="var(--ink)" stroke-width="3"/>
+      <path d="${[118,146,174,306,334,362].map(x=>`M${x} 226 V284`).join(" ")}" class="fig-thin" stroke-dasharray="5 4"/>
+      <path d="M90 243 H198 M90 255 H208 M90 267 H200 M282 243 H390 M272 255 H390 M280 267 H390" stroke="var(--ink-2)" stroke-width=".8"/>
+      ${X.map(port).join("")}
+      <path d="M394 319 H92" class="fig-red"/><path d="M394 193 H92" class="fig-thin" ${A}/>
+      ${T(240,188,"LITHIUM RETURN TO REACTOR","","middle")}${T(240,334,"LITHIUM FROM REACTOR, SEPARATE CROSS-FLOW TO EACH SEGMENT","r","middle")}
+      <path d="M30 255 H60" class="fig-ink" ${A}/><path d="M420 255 H450" class="fig-red" ${A}/>${T(2,208,"LIQUID")}${T(2,222,"POTASSIUM IN")}${T(6,282,"HEADER")}<path d="M46 277 L66 262" class="fig-thin"/>
+      ${T(418,212,"POTASSIUM","r")}${T(418,226,"OUT","r")}
+      <path d="M86 344 V362 M394 344 V362" class="fig-thin"/><path d="M150 354 H88" class="fig-thin" ${A}/><path d="M330 354 H392" class="fig-thin" ${A}/>${T(240,358,"L = TOTAL TUBE LENGTH","","middle")}
+      <path d="M240 216 V222 M240 292 V286" class="fig-red"/>${T(240,214,"A","r","middle")}${T(240,302,"A","r","middle")}
+      ${T(542,196,"SECTION A-A","","middle")}<rect x="478" y="218" width="128" height="80" class="fig-fill"/><path d="M530 218 a12 12 0 0 0 24 0 z M530 298 a12 12 0 0 1 24 0 z" fill="var(--ink)"/>
+      ${six.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11.5" class="fig-ink"/><path d="M${x-7} ${y+5} Q${x} ${y-8} ${x+7} ${y-5}" class="fig-thin"/>`).join("")}
+      <path d="M634 258 H609" class="fig-red" ${A}/><path d="M476 258 H456" class="fig-thin" ${A}/>${T(634,212,"LITHIUM IN","r","end")}
+      ${T(542,316,"6 TUBES CARRYING POTASSIUM","","middle")}${T(542,331,"TWISTED TAPE INSIDE EACH","","middle")}
+      ${T(10,384,"BAFFLES (DASHED) SPLIT THE LITHIUM FLOW INTO 20 SEGMENTS, EACH L / 20 LONG")}`;})(),
     vortex: (()=>{
       const sp=(cx,cy,r,dir)=>{let d="";for(let k=0;k<=36;k++){const a=k/36*Math.PI*3.2*dir,rr=r*(1-k/40);d+=(k?" L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}" class="fig-thin"/>`;};
       const lane=(y,plate,r,start)=>`<circle cx="70" cy="${y}" r="20" class="fig-fill"/>${plate?`<line x1="90" y1="${y}" x2="150" y2="${y}" class="fig-red" stroke-width="3"/>`:""}
@@ -796,17 +863,17 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
     { t: "Francis turbine runner", f: "runner", cap: "FIG. 3.2 · Runner plan view, schematic",
       x: "Runner design for the 439 MW Betan Karnali hydropower project, whose net head could drop by half. I built a MATLAB design tool using the Bovet method and ran ANSYS CFX on the 3D blade. Increasing the blade lean by 5° recovered efficiency at the reduced head without changing the runner diameter. Published at the 10th IOE Graduate Conference.",
       link: "https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-043-10062.pdf",
-      s: [["Published", "IOEGC 10, 2021"], ["Result", "86.3% → 90.9% at half head"], ["Tools", "MATLAB · ANSYS CFX"]] },
-    { t: "Passive two-phase condenser", f: "cond", cap: "FIG. 3.3 · Remote heat sink loop, schematic",
-      x: "Team project for UC Berkeley's two-phase heat transfer course. A remote heat sink for a 340 W microprocessor module: R245fa boils in an evaporator clamped to the chip, condenses in an air-cooled flat tube with nine parallel passages and brazed plate fins, and returns as liquid with no compressor. We modeled the condenser segment by segment and swept the evaporator pressure to balance boiling at the chip against condensing at the fins.",
-      s: [["Context", "UC Berkeley, ME 258"], ["Result", "226.9 kPa, 0.60 m condenser"], ["Tools", "Python · two-phase models"]] },
-    { t: "Potassium boiler", f: "evap", cap: "FIG. 3.4 · Boiler tube and vapor quality",
-      x: "Team final project for UC Berkeley ME 258. A boiler for a potassium Rankine cycle that turns heat from a space nuclear reactor into power. Liquid lithium from the reactor flows across six tubes where potassium boils, and twisted-tape inserts swirl the flow to keep liquid on the wall in microgravity. We modeled the boiler as 20 segments and searched tube diameter, length and lithium flow for the most heat within the pressure-drop limit.",
-      s: [["Context", "UC Berkeley, ME 258"], ["Result", "≈207 kW limit found vs 250 kW goal"], ["Tools", "Python · Chen correlation"]] },
+      s: [["Published", "IOEGC 10, 2021"], ["Result", "86.3% to 90.9% at half head, same outer diameter"], ["Tools", "MATLAB · ANSYS CFX"]] },
+    { t: "Passive two-phase condenser", f: "cond", h: 400, cap: "FIG. 3.3 · Remote heat sink loop, fin core and tube section, not to scale",
+      x: "Team project for UC Berkeley's two-phase heat transfer course. A remote heat sink for a 340 W microprocessor module: R245fa boils in an evaporator clamped to the chip, condenses in an air-cooled flat tube with nine parallel passages and brazed plate fins, and drains to a separator. A small pump returns the liquid, so the loop needs no compressor. We modeled the condenser segment by segment and swept the evaporator pressure to balance boiling at the chip against condensing at the fins. With air at 6.5 m/s and 20 °C, 0.60 m of condenser tube fully condenses the flow while the chip stays at its 55 °C limit.",
+      s: [["Context", "UC Berkeley, ME 258"], ["Result", "0.60 m condenser at 226.9 kPa"], ["Tools", "Python · two-phase models"]] },
+    { t: "Potassium boiler for space nuclear power", f: "evap", h: 420, cap: "FIG. 3.4 · Two-loop power system and boiler detail, not to scale",
+      x: "Team final project for UC Berkeley ME 258. The boiler links two loops in a spacecraft power system. Liquid lithium cools the nuclear reactor and carries its heat to the boiler at 1450 K. There it flows across six tubes and boils the potassium inside them, and the potassium vapor drives a turbine to make power. Twisted-tape inserts swirl the flow to keep liquid on the tube walls in microgravity. We modeled the boiler as 20 segments and searched tube diameter, length and lithium flow for the most heat within the pressure-drop limit.",
+      s: [["Context", "UC Berkeley, ME 258"], ["Result", "≈207 kW reached of 250 kW goal"], ["Tools", "Python · Chen correlation"]] },
     { t: "Vortex splitter plate", f: "vortex", cap: "FIG. 3.5 · Wake with and without splitter, schematic",
       x: "Wind flowing past a tall structure sheds swirls from alternate sides, pushing it back and forth. If that push lines up with the structure's natural frequency it can resonate. A transient 2D ANSYS Fluent study showed that a 1 m splitter plate behind the structure calms the wake, lowers drag and delays the onset of resonance.",
       s: [["Method", "Transient 2D CFD"], ["Result", "Resonance 0.6 s → 1.0 s"], ["Tools", "ANSYS Fluent"]] },
-    { t: "Helical-baffle heat exchanger", f: "hx", cap: "FIG. 3.6 · Shell and tube retrofit, schematic",
+    { t: "Helical-baffle heat exchanger", f: "hx", h: 272, cap: "FIG. 3.6 · Helical baffle retrofit, cutaway side view, not to scale",
       x: "Rehabilitation study at a 15 MW hydropower plant, one of Nepal's oldest. Despite regular maintenance, the oil cooling the bearings and the runner and guide vane servomotors ran out of range. We opened the shell-and-tube cooler and found ten years of oil deposits on the tubes. Instead of buying a new unit, I proposed fitting helical baffles around the existing tube bundle so the oil swirls and mixes, and checked the design in ANSYS.",
       s: [["Context", "Plant rehabilitation study"], ["Result", "75% effectiveness, 2% fade vs 14%"], ["Tools", "ANSYS"]] }
   ];
@@ -817,6 +884,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
     if (real) return;
     const d = P[i];
     $("#pxFig").innerHTML = `<defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker></defs>` + figs[d.f];
+    $("#pxFig").setAttribute("viewBox", `0 0 640 ${d.h || 250}`);
+    $("#pxFig").parentNode.classList.toggle("wide", !!d.h);
     $("#pxFig").setAttribute("aria-label", d.t + " schematic");
     $("#pxCap").textContent = d.cap;
     $("#pxTitle").textContent = d.t;
