@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NHVas9SCt4jb7IAmLd0eP1ETW826nzL/FOHdiLVIwjw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fdyPzXQVVbrkR1BgVWXMisdr+a4xJk4SnfeMWy9bZPo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2b48">
@@ -235,6 +235,22 @@ p { margin: 0; max-width: 64ch; }
 .pbody.two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 .pbody.two h2 { font-size: clamp(24px, 2.2vw, 30px); }
 .nc { text-transform: none; }
+.clips { padding: 10px 10px 0; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.clip { display: grid; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: zoom-in; min-width: 0; font: inherit; }
+.clip[aria-pressed="true"] { grid-column: 1 / -1; order: -1; cursor: zoom-out; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; border: 1px solid var(--line); background: var(--paper); }
+.clip:hover video { border-color: var(--red); }
+.clip b { font: 600 14px var(--font-display); }
+.clip i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+.cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink-2); }
+.cbar button { min-width: 74px; min-height: 36px; border: 1px solid var(--red); background: none; color: var(--ink); font: 600 14px var(--font-display); cursor: pointer; }
+.cbar button:hover { background: var(--red); color: var(--paper); }
+.cbar output { color: var(--ink); font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; min-width: 118px; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key::before { content: ""; width: 46px; height: 9px; background: linear-gradient(90deg, #1b6cff, #19e6d2, #35e000, #f5f000, #ff2a00); }
+.pbody.two .paper { grid-template-columns: minmax(0, 1fr); }
+.pbody.two .paper strong { padding: 8px 14px; place-items: center start; }
 .finds h3 { font: 500 10px var(--font-mono); color: var(--red); text-transform: uppercase; letter-spacing: .1em; }
 .finds .lines { gap: 6px; margin: 0; line-height: 1.45; }
 .model { margin: 0; border: 1px solid var(--line); background: #fff; }
@@ -343,8 +359,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .pubs li::marker { font: 500 11px var(--font-mono); color: var(--ink-2); }
 .pubs li > span.muted, .pubs li > a + span, .pubs li > span + span { display: block; font-size: 11.5px; }
 .pubs a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; }
-.drift { animation: drift 4s linear infinite; }
-@keyframes drift { from { transform: translateX(0); opacity: 1; } 80% { opacity: 1; } to { transform: translateX(40px); opacity: 0; } }
 
 /* ---------- title block ---------- */
 .tb {
@@ -386,6 +400,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   .tabs a .no { display: none; }
   .tabs a .lbl { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fscroll { overflow-x: auto; }
+  .cgrid { grid-template-columns: minmax(0, 1fr); }
+  .cbar button { min-height: 44px; }
+  .cbar .zoom { display: none; }
+  .clip { cursor: default; }
   .fscroll.wide svg { min-width: 600px; }
   .paper, .pbody.two { grid-template-columns: minmax(0, 1fr); }
   .figure .cap { position: static; display: block; padding: 4px 10px 6px; }
@@ -419,7 +437,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   .tabs a .lbl { font-size: 14.5px; letter-spacing: .01em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .drift { animation: none; }
   .panel { animation: none; }
   * { transition: none !important; }
 }
@@ -522,7 +539,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
             <li><button type="button" data-p="2" aria-pressed="false"><span class="t">Heat pipe for processor cooling</span><span class="s">UC Berkeley, ME 258</span></button></li>
             <li><button type="button" data-p="3" aria-pressed="false"><span class="t"><span class="nc">R245fa</span> cooling loop</span><span class="s">UC Berkeley, ME 258</span></button></li>
             <li><button type="button" data-p="4" aria-pressed="false"><span class="t">Potassium boiler for space nuclear power</span><span class="s">UC Berkeley, ME 258</span></button></li>
-            <li><button type="button" data-p="5" aria-pressed="false"><span class="t">Vortex splitter plate</span><span class="s">Flow-induced vibration</span></button></li>
+            <li><button type="button" data-p="5" aria-pressed="false"><span class="t">Vortex splitter plate</span><span class="s">Vortex-induced forces</span></button></li>
           </ul>
 
           <div class="pdetail" id="pd0">
@@ -573,10 +590,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           </div>
 
           <div class="pdetail" id="pdX" hidden>
-            <div class="figure"><div class="fscroll"><svg viewBox="0 0 640 250" id="pxFig" role="img"></svg></div><span class="cap" id="pxCap"></span></div>
+            <div class="figure"><div class="clips" id="pxClips" hidden></div><div class="fscroll"><svg viewBox="0 0 640 250" id="pxFig" role="img"></svg></div><span class="cap" id="pxCap"></span></div>
             <div class="pbody" id="pxBody"><div>
             <h2 id="pxTitle"></h2>
-            <div id="pxLink" hidden><a class="paper" target="_blank" rel="noopener" href="#"><span><small>Published paper</small><b>Design and simulation of Francis turbine runner for Betan Karnali Hydroelectric Project</b><i>10th IOE Graduate Conference, 2021</i></span><strong>Read the paper ↗</strong></a></div>
+            <div id="pxLink" hidden><a class="paper" target="_blank" rel="noopener" href="#"><span><small></small><b></b><i></i></span><strong></strong></a></div>
             <p class="muted" id="pxText"></p>
             </div><div class="finds" id="pxFinds" hidden><h3>Findings</h3><ul class="lines"></ul></div></div>
             <dl class="specs" id="pxSpecs"></dl>
@@ -790,6 +807,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   });
 
   /* projects list */
+  const narrow = () => matchMedia("(max-width: 760px)").matches;
   const A = 'marker-end="url(#ahr)"';
   const figs = {
     cond: (()=>{
@@ -889,21 +907,15 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
       <path d="M634 258 H609" class="fig-red" ${A}/><path d="M476 258 H456" class="fig-thin" ${A}/>${T(634,212,"LITHIUM IN","r","end")}
       ${T(542,316,"6 TUBES CARRYING POTASSIUM","","middle")}${T(542,331,"TWISTED TAPE INSIDE EACH","","middle")}
       ${T(10,384,"BAFFLES (DASHED) SPLIT THE LITHIUM FLOW INTO 20 SEGMENTS, EACH L / 20 LONG")}`;})(),
-    vortex: (()=>{
-      const sp=(cx,cy,r,dir)=>{let d="";for(let k=0;k<=36;k++){const a=k/36*Math.PI*3.2*dir,rr=r*(1-k/40);d+=(k?" L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}" class="fig-thin"/>`;};
-      const lane=(y,plate,r,start)=>`<circle cx="70" cy="${y}" r="20" class="fig-fill"/>${plate?`<line x1="90" y1="${y}" x2="150" y2="${y}" class="fig-red" stroke-width="3"/>`:""}
-        <g class="drift">${[0,1,2,3].map(i=>sp(start+i*52,y+(i%2?14:-14),r,i%2?1:-1)).join("")}</g>`;
-      const plot=(y,tRes)=>{let d="";for(let x=0;x<=150;x+=2){const t=x/150*1.6,amp=Math.min(1,Math.exp((t-tRes)*3))*16;d+=(x?" L":"M")+(460+x)+" "+(y+amp*Math.sin(t*28)).toFixed(1);}const rx=460+tRes/1.6*150;return `<line x1="460" y1="${y}" x2="612" y2="${y}" class="fig-thin"/><path d="${d}" class="fig-ink"/><line x1="${rx}" y1="${y-34}" x2="${rx}" y2="${y+22}" class="fig-red" stroke-dasharray="3 2"/><text class="fig-tr" x="${rx+4}" y="${y-26}">${tRes.toFixed(1)} s</text>`;};
-      return `<text class="fig-t" x="20" y="22">WITHOUT SPLITTER: STRONG ALTERNATING VORTICES SHAKE THE STRUCTURE</text>${lane(68,false,16,120)}${plot(68,0.6)}
-        <line x1="20" y1="125" x2="620" y2="125" class="fig-thin" stroke-dasharray="2 4"/>
-        <text class="fig-t" x="20" y="146">WITH 1 m SPLITTER PLATE: VORTICES FORM LATER AND WEAKER</text>${lane(192,true,11,200)}${plot(192,1.0)}
-        <text class="fig-t" x="460" y="242">SIDE FORCE (LIFT) VS TIME</text>
-        <line x1="10" y1="100" x2="44" y2="100" class="fig-thin" ${A}/><text class="fig-t" x="10" y="94">WIND</text>`;})()
+    vortex: () => {
+      const T=(x,y,s,c="",a="")=>`<text class="fig-t${c}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
+      const rows=(x,v)=>["NO PLATE","1 m PLATE","4 m PLATE"].map((n,i)=>{const y=30+i*20,w=v[i][0]*9.5;return `${T(x+64,y+10,n,"","end")}<rect x="${x+70}" y="${y}" width="${w.toFixed(1)}" height="12" fill="var(${v[i][2]?"--red":"--ink-2"})"/>${T(x+76+w,y+10,v[i][0].toFixed(1)+" kN"+(v[i][1]?`, ${v[i][1]}`:""))}`;}).join("");
+      return `${T(10,18,"MEAN DRAG, PER METRE OF SPAN","r")}${rows(10,[[15.8,""],[14.2,"−10%"],[12.3,"−22%",1]])}<g${narrow() ? ' transform="translate(-350 88)"' : ""}>${T(360,18,"LIFT AMPLITUDE, PER METRE OF SPAN","r")}${rows(360,[[6.7,""],[5.8,"−14%",1],[6.4,"−4%"]])}</g>`;}
   };
   const P = [null,
     { t: "Francis turbine runner", f: "runner", cap: "FIG. 3.2 · Runner plan view, schematic",
       x: "Runner design for the 439 MW Betan Karnali hydropower project, whose net head could drop by half. I built a MATLAB design tool using the Bovet method and ran ANSYS CFX on the 3D blade. Increasing the blade lean by 5° recovered efficiency at the reduced head without changing the runner diameter. Published at the 10th IOE Graduate Conference.",
-      link: "https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-043-10062.pdf",
+      link: "https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-043-10062.pdf", a: ["Published paper", "Design and simulation of Francis turbine runner for Betan Karnali Hydroelectric Project", "10th IOE Graduate Conference, 2021"],
       s: [["Published", "IOEGC 10, 2021"], ["Result", "86.3% to 90.9% at half head, same outer diameter"], ["Tools", "MATLAB · ANSYS CFX"]] },
     { t: "Heat pipe for processor cooling", f: "pipe", h: 364, cap: "FIG. 3.3 · Heat pipe section, wick detail and modeled limits, not to scale",
       x: "A sealed tube that cools a processor with no pump. Liquid boils at the chip, the vapor flows to the cold end and condenses, and a wick pulls the liquid back by capillary action. We built a steady one-dimensional model that links the heat balance at each end, the friction of the vapor and liquid, and the curved liquid surface in the wick. It predicts the chip temperature and the most heat the pipe can carry before the wick can no longer keep up, for two working fluids: water and R245fa.",
@@ -911,6 +923,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "Losing 30% of the coolant flow at 300 W warms the chip by only 6.3 K.",
           "With R245fa, the limit falls to about 70 W: it carries less heat per kilogram and has less capillary pull.",
           "Finer pores (30 to 20 µm) and twice the permeability raise that to about 208 W. This is an upper bound, because finer pores usually lower permeability."],
+      link: "https://claude.ai/artifact/QVSUYgi6ZkXxmguyvnNGKv", a: ["Project article", "Capillary-limited performance of water and R245fa heat pipes for processor cooling", "UC Berkeley, ME 258"],
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "387 W limit with water"], ["Tools", "Python · capillary-limit model"]] },
     { t: "Pumped R245fa cooling loop", f: "cond", h: 400, cap: "FIG. 3.4 · Remote heat sink loop, fin core and tube section, not to scale",
       x: "A remote heat sink for a 340 W chip module that must stay at or below 55 °C. R245fa boils on the chip, condenses in an air-cooled flat tube with brazed plate fins, and a small pump returns the liquid. The two ends pull in opposite directions: lower pressure cools the chip but needs a longer condenser. We modeled the condenser in 40 mm segments and swept the evaporator pressure to find the best balance.",
@@ -918,6 +931,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "Ten 2 mm passages cut the tube to 0.48 m, for a pressure change of about 1%.",
           "With 25 °C air instead of 20 °C, 0.64 m of tube is enough.",
           "The 340 W load is less than a third of the predicted critical heat rate (1,129 to 1,270 W)."],
+      link: "https://claude.ai/artifact/GyX639EHnBmhTNvXMmj7eZ", a: ["Project article", "Segment-wise analysis of a pumped R245fa evaporator–condenser loop for high-power-density electronics", "UC Berkeley, ME 258"],
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "0.60 m condenser, chip at 55 °C"], ["Tools", "Python · two-phase models"]] },
     { t: "Potassium boiler for space nuclear power", f: "evap", h: 420, cap: "FIG. 3.5 · Two-loop power system and boiler detail, not to scale",
       x: "The boiler links two loops in a spacecraft power system. Liquid lithium carries the reactor's heat to the boiler at 1450 K, flows across six tubes and boils the potassium inside them. The potassium vapor drives a turbine to make power. Twisted tapes in the tubes swirl the flow to keep liquid on the walls. We modeled the boiler as 20 segments, each with its own lithium stream, and looked for designs that take in 250 kW and 270 kW.",
@@ -925,27 +939,65 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "250 kW is reached with 0.142 kg/s of potassium in 4.0 m tubes.",
           "270 kW is reached with 0.152 kg/s of potassium, 25% more lithium and 2.5 m tubes.",
           "Both designs keep 17.5 mm tubes and lose under 4 kPa. Potassium data above 1,050 kPa is extrapolated, so a real design needs better data and more margin."],
+      link: "https://claude.ai/artifact/DxnGrV7eVFgf8i1FWyAGyR", a: ["Project article", "Thermal-hydraulic analysis of a lithium-heated potassium boiler for space Rankine-cycle power generation", "UC Berkeley, ME 258"],
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "250 and 270 kW designs found"], ["Tools", "Python · Chen correlation"]] },
-    { t: "Vortex splitter plate", f: "vortex", cap: "FIG. 3.6 · Wake with and without splitter, schematic",
-      x: "Wind flowing past a tall structure sheds swirls from alternate sides, pushing it back and forth. If that push lines up with the structure's natural frequency it can resonate. A transient 2D ANSYS Fluent study showed that a 1 m splitter plate behind the structure calms the wake, lowers drag and delays the onset of resonance.",
-      s: [["Method", "Transient 2D CFD"], ["Result", "Resonance 0.6 s → 1.0 s"], ["Tools", "ANSYS Fluent"]] }
+    { t: "Vortex splitter plate", f: "vortex", h: 118, cap: "FIG. 3.6 · ANSYS Fluent simulations, with the forces on the cylinder",
+      v: [["no-splitter", "No plate", "A strong trail of alternating vortices"], ["splitter-1m", "1 m plate", "Vortices form farther back and are weaker"], ["splitter-4m", "4 m plate", "Weakest trail, and shedding starts later"], ["splitter-4m-streamlines", "4 m plate, streamlines", "The flow path turns wavy once shedding starts"]],
+      x: "Flow past a round body, such as a cable or an offshore riser, sheds vortices from alternate sides, and each one pushes on the body. Over time that can cause vibration and fatigue. I ran transient 2D simulations of a 2 m cylinder at a Reynolds number of 200 to see how much a rigid plate behind it reduces those forces. Three cases were compared: no plate, a 1 m plate and a 4 m plate.",
+      k: ["Mean drag falls by about 10% with the 1 m plate and 22% with the 4 m plate.",
+          "Both plates cut the drag fluctuation by about 80%.",
+          "Lift barely improves: about 14% lower with the 1 m plate and 4% with the 4 m plate. The plate helps where drag governs, not where fatigue from lift governs.",
+          "The 4 m plate delays full shedding from about 0.7 s to 0.9 s but does not stop it.",
+          "No mesh independence study was made, so the numbers compare the three cases rather than predict exact forces."],
+      link: "https://claude.ai/artifact/9Ax46hVCkVvWPYNwRXR7EQ", a: ["Project article", "Effect of a rigid splitter plate on vortex-induced forces on a circular cylinder", "UC Berkeley"],
+      s: [["Method", "Transient 2D CFD, Re 200"], ["Result", "22% less drag with a 4 m plate"], ["Tools", "ANSYS Fluent"]] }
   ];
+  /* simulation clips: four videos of the same 1.5 s of flow, played in step */
+  function showClips(list) {
+    const box = $("#pxClips");
+    box.hidden = !list; box.innerHTML = "";
+    if (!list) return;
+    box.innerHTML = `<div class="cbar"><button type="button">Pause</button><output>Flow time 0.00 s</output><span class="key">Low to high pressure</span><span>Slowed about 8 times.<span class="zoom"> Select a clip to enlarge it.</span></span></div>
+      <div class="cgrid">${list.map(([f, b, i]) => `<button type="button" class="clip" aria-pressed="false"><video src="video/${f}.mp4" width="640" height="240" muted playsinline preload="auto"></video><b>${b}</b><i>${i}</i></button>`).join("")}</div>`;
+    const vids = $$("#pxClips video"), lead = vids[0], btn = $("#pxClips .cbar button"), out = $("#pxClips output");
+    let on = false;
+    const label = () => { btn.textContent = on ? "Pause" : "Play"; };
+    const play = () => { on = true; label(); vids.forEach(v => { v.currentTime = lead.currentTime; v.play().catch(() => { if (v === lead) { on = false; label(); } }); }); };
+    const pause = () => { on = false; label(); vids.forEach(v => v.pause()); };
+    vids.forEach(v => { v.muted = true; });
+    btn.addEventListener("click", () => on ? pause() : play());
+    lead.addEventListener("ended", () => { if (on) { lead.currentTime = 0; play(); } });
+    lead.addEventListener("timeupdate", () => { out.textContent = `Flow time ${(lead.currentTime / lead.duration * 1.5 || 0).toFixed(2)} s`; });
+    $$("#pxClips .clip").forEach(c => c.addEventListener("click", () => {
+      const big = c.getAttribute("aria-pressed") !== "true";
+      $$("#pxClips .clip").forEach(o => o.setAttribute("aria-pressed", o === c && big ? "true" : "false"));
+    }));
+    if (reduce) { label(); lead.addEventListener("loadedmetadata", () => vids.forEach(v => { v.currentTime = 11; }), { once: true }); }
+    else Promise.all(vids.map(v => new Promise(r => { if (v.readyState > 2) r(); else { v.addEventListener("canplay", r, { once: true }); v.addEventListener("error", r, { once: true }); } }))).then(() => { if (lead.isConnected) play(); });
+  }
+
   $$("#plist button").forEach(b => b.addEventListener("click", () => {
     $$("#plist button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
     const i = +b.dataset.p, real = i === 0;
     $("#pd0").hidden = !real; $("#pdX").hidden = real;
-    if (real) return;
+    if (real) { showClips(); return; }
     const d = P[i];
-    $("#pxFig").innerHTML = `<defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker></defs>` + figs[d.f];
-    $("#pxFig").setAttribute("viewBox", `0 0 640 ${d.h || 250}`);
-    $("#pxFig").parentNode.classList.toggle("wide", !!d.h);
+    $("#pxFig").innerHTML = `<defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker></defs>` + (typeof figs[d.f] === "function" ? figs[d.f]() : figs[d.f]);
+    const stack = d.v && narrow();   // the two force charts sit one above the other on phones
+    $("#pxFig").setAttribute("viewBox", stack ? "0 0 330 184" : `0 0 640 ${d.h || 250}`);
+    $("#pxFig").parentNode.classList.toggle("wide", !!d.h && !stack);
     $("#pxFig").setAttribute("aria-label", d.t + " schematic");
     $("#pxCap").textContent = d.cap;
     $("#pxTitle").innerHTML = d.t.replace("R245fa", '<span class="nc">R245fa</span>');
     $("#pxText").textContent = d.x;
     $("#pxFinds").hidden = !d.k; $("#pxBody").classList.toggle("two", !!d.k);
     $("#pxFinds ul").innerHTML = (d.k || []).map(k => `<li>${k}</li>`).join("");
-    $("#pxLink").hidden = !d.link; if (d.link) $("#pxLink a").href = d.link;
+    $("#pxLink").hidden = !d.link; if (d.link) {
+      $("#pxLink a").href = d.link;
+      $("#pxLink small").textContent = d.a[0]; $("#pxLink b").textContent = d.a[1]; $("#pxLink i").textContent = d.a[2];
+      $("#pxLink strong").textContent = d.a[0] === "Published paper" ? "Read the paper ↗" : "Read the article ↗";
+    }
+    showClips(d.v);
     $("#pxSpecs").innerHTML = d.s.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   }));
 
