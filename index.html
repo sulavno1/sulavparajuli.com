@@ -348,9 +348,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
   .work { grid-template-columns: minmax(0, 1fr); }
   .svc { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
   .about-grid, .now, .contact { grid-template-columns: minmax(0, 1fr); }
-  .proj { grid-template-columns: minmax(0, 1fr); }
-  .plist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
-  .plist li { flex: 0 0 200px; scroll-snap-align: start; }
+  .proj { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; flex: none; }
+  .plist { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .plist button { height: 100%; align-content: start; }
   .plist .grp { display: none; }
   .tb { grid-template-columns: 1.4fr 1.6fr .8fr .7fr; }
   .tb .opt { display: none; }
