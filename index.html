@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rHQfEj9INNwE5SHswz9UiDQWUCESCbYX56vs8eQuw4I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NHVas9SCt4jb7IAmLd0eP1ETW826nzL/FOHdiLVIwjw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2b48">
@@ -523,8 +523,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
             <li><button type="button" data-p="3" aria-pressed="false"><span class="t"><span class="nc">R245fa</span> cooling loop</span><span class="s">UC Berkeley, ME 258</span></button></li>
             <li><button type="button" data-p="4" aria-pressed="false"><span class="t">Potassium boiler for space nuclear power</span><span class="s">UC Berkeley, ME 258</span></button></li>
             <li><button type="button" data-p="5" aria-pressed="false"><span class="t">Vortex splitter plate</span><span class="s">Flow-induced vibration</span></button></li>
-            <li class="grp">Industry study</li>
-            <li><button type="button" data-p="6" aria-pressed="false"><span class="t">Helical-baffle heat exchanger</span><span class="s">Plant rehabilitation</span></button></li>
           </ul>
 
           <div class="pdetail" id="pd0">
@@ -860,26 +858,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
       <text class="fig-t" x="20" y="60">NET HEAD 90.8 m → 49.2 m</text><text class="fig-t" x="20" y="78">Q 92.4 m³/s · 187.5 rpm</text>
       <text class="fig-t" x="450" y="60">η AT DESIGN HEAD 94.2%</text><text class="fig-t" x="450" y="78">η AT HALF HEAD 86.3%</text><text class="fig-tr" x="450" y="96">η WITH +5° LEAN 90.9%</text>
       <text class="fig-t" x="20" y="212">SAME OUTER DIAMETER</text>`;})(),
-    hx: (()=>{
-      const T=(x,y,s,c="",a="")=>`<text class="fig-t${c}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
-      const yc=140,R=52,p=66,x0=92,n=5;   // five turns, as in the ANSYS model
-      const W=9,xy=(q,dx)=>(x0+dx+p*q/(2*Math.PI)).toFixed(1)+" "+(yc-R*Math.cos(q)).toFixed(1);
-      const run=(k,h,dx)=>Array.from({length:19},(_,j)=>xy(2*Math.PI*k+Math.PI*(h+j/18),dx));
-      const band=h=>Array.from({length:n},(_,k)=>`M${run(k,h,0).join(" L")} L${run(k,h,W).reverse().join(" L")} z`).join(" ");
-      const oil=Array.from({length:n-1},(_,k)=>`<path d="M${run(k,0,W/2+p/2).slice(3,16).join(" L")}" class="fig-ink" stroke-dasharray="6 4" ${A}/>`).join("");
-      const tubes=[-36,-22,-8,8,22,36].map(d=>`<rect x="62" y="${yc+d-3}" width="372" height="6" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1"/>`).join("");
-      const dots=[[0,0],...Array.from({length:6},(_,i)=>[17*Math.cos(i*Math.PI/3),17*Math.sin(i*Math.PI/3)]),...Array.from({length:12},(_,i)=>[33*Math.cos(i*Math.PI/6+.26),33*Math.sin(i*Math.PI/6+.26)])].map(([x,y])=>`<circle cx="${(562+x).toFixed(1)}" cy="${(yc+y).toFixed(1)}" r="4.5" class="fig-thin"/>`).join("");
-      return `<path d="M62 80 H434 V200 H62 z" class="fig-fill"/><path d="M62 80 Q24 86 24 140 T62 200 M434 80 Q472 86 472 140 T434 200" class="fig-ink"/>
-      <path d="${band(1)}" fill="var(--red-soft)" stroke="var(--red)" stroke-dasharray="4 3"/>
-      ${tubes}
-      ${oil}<path d="${band(0)}" fill="var(--red)"/>
-      <path d="M78 80 V56 H98 V80 M398 80 V56 H418 V80" class="fig-fill"/>
-      <path d="M88 34 V74" class="fig-ink" ${A}/>${T(104,48,"HOT OIL IN")}<path d="M408 76 V34" class="fig-ink" ${A}/>${T(394,48,"COOLED OIL OUT","","end")}
-      ${T(248,68,"HELICAL BAFFLE WOUND AROUND THE TUBES","r","middle")}
-      <path d="M150 222 L166 178" class="fig-thin"/>${T(62,236,"EXISTING TUBES, COOLING WATER INSIDE")}<path d="M350 222 V201" class="fig-thin"/>${T(330,236,"EXISTING SHELL KEPT")}
-      <circle cx="562" cy="${yc}" r="60" class="fig-fill"/><circle cx="562" cy="${yc}" r="52" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.8"/>${dots}
-      <path d="M${562-43} ${yc+3} A43 43 0 0 1 ${562+43} ${yc-3}" class="fig-ink" stroke-dasharray="7 4" ${A}/><path d="M${562+43} ${yc+3} A43 43 0 0 1 ${562-43} ${yc-3}" class="fig-ink" stroke-dasharray="7 4" ${A}/>
-      ${T(562,68,"END VIEW","","middle")}${T(562,220,"OIL SPIRALS","","middle")}${T(562,235,"THROUGH THE BUNDLE","","middle")}`;})(),
     evap: (()=>{
       const T=(x,y,s,c="",a="")=>`<text class="fig-t${c}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:""}>${s}</text>`;
       const pump=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" class="fig-fill"/><path d="M${x+7} ${y-9} L${x-11} ${y} L${x+7} ${y+9} z" class="fig-thin"/>`;
@@ -950,10 +928,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "250 and 270 kW designs found"], ["Tools", "Python · Chen correlation"]] },
     { t: "Vortex splitter plate", f: "vortex", cap: "FIG. 3.6 · Wake with and without splitter, schematic",
       x: "Wind flowing past a tall structure sheds swirls from alternate sides, pushing it back and forth. If that push lines up with the structure's natural frequency it can resonate. A transient 2D ANSYS Fluent study showed that a 1 m splitter plate behind the structure calms the wake, lowers drag and delays the onset of resonance.",
-      s: [["Method", "Transient 2D CFD"], ["Result", "Resonance 0.6 s → 1.0 s"], ["Tools", "ANSYS Fluent"]] },
-    { t: "Helical-baffle heat exchanger", f: "hx", h: 272, cap: "FIG. 3.7 · Helical baffle retrofit, cutaway side view, not to scale",
-      x: "Rehabilitation study at a 15 MW hydropower plant, one of Nepal's oldest. Despite regular maintenance, the oil cooling the bearings and the runner and guide vane servomotors ran out of range. We opened the shell-and-tube cooler and found ten years of oil deposits on the tubes. Instead of buying a new unit, I proposed fitting helical baffles around the existing tube bundle so the oil swirls and mixes, and checked the design in ANSYS.",
-      s: [["Context", "Plant rehabilitation study"], ["Result", "75% effectiveness, 2% fade vs 14%"], ["Tools", "ANSYS"]] }
+      s: [["Method", "Transient 2D CFD"], ["Result", "Resonance 0.6 s → 1.0 s"], ["Tools", "ANSYS Fluent"]] }
   ];
   $$("#plist button").forEach(b => b.addEventListener("click", () => {
     $$("#plist button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
