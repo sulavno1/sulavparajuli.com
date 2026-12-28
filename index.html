@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fdyPzXQVVbrkR1BgVWXMisdr+a4xJk4SnfeMWy9bZPo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s5jpdJGtk5xQfZrhXrnvWf61r+KZO0TwpcujDQqiDbE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2b48">
@@ -922,7 +922,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "Losing 30% of the coolant flow at 300 W warms the chip by only 6.3 K.",
           "With R245fa, the limit falls to about 70 W: it carries less heat per kilogram and has less capillary pull.",
           "Finer pores (30 to 20 µm) and twice the permeability raise that to about 208 W. This is an upper bound, because finer pores usually lower permeability."],
-      link: "https://claude.ai/artifact/QVSUYgi6ZkXxmguyvnNGKv", a: ["Project article", "Capillary-limited performance of water and R245fa heat pipes for processor cooling", "UC Berkeley, ME 258"],
+      link: "abstracts/heat-pipe.pdf", a: ["Project article", "Capillary-limited performance of water and R245fa heat pipes for processor cooling", "UC Berkeley, ME 258"],
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "387 W limit with water"], ["Tools", "Python · capillary-limit model"]] },
     { t: "Pumped R245fa cooling loop", f: "cond", h: 400, cap: "FIG. 3.4 · Remote heat sink loop, fin core and tube section, not to scale",
       x: "A remote heat sink for a 340 W chip module that must stay at or below 55 °C. R245fa boils on the chip, condenses in an air-cooled flat tube with brazed plate fins, and a small pump returns the liquid. The two ends pull in opposite directions: lower pressure cools the chip but needs a longer condenser. We modeled the condenser in 40 mm segments and swept the evaporator pressure to find the best balance.",
@@ -930,7 +930,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "Ten 2 mm passages cut the tube to 0.48 m, for a pressure change of about 1%.",
           "With 25 °C air instead of 20 °C, 0.64 m of tube is enough.",
           "The 340 W load is less than a third of the predicted critical heat rate (1,129 to 1,270 W)."],
-      link: "https://claude.ai/artifact/GyX639EHnBmhTNvXMmj7eZ", a: ["Project article", "Segment-wise analysis of a pumped R245fa evaporator–condenser loop for high-power-density electronics", "UC Berkeley, ME 258"],
+      link: "abstracts/r245fa-cooling-loop.pdf", a: ["Project article", "Segment-wise analysis of a pumped R245fa evaporator–condenser loop for high-power-density electronics", "UC Berkeley, ME 258"],
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "0.60 m condenser, chip at 55 °C"], ["Tools", "Python · two-phase models"]] },
     { t: "Potassium boiler for space nuclear power", f: "evap", h: 420, cap: "FIG. 3.5 · Two-loop power system and boiler detail, not to scale",
       x: "The boiler links two loops in a spacecraft power system. Liquid lithium carries the reactor's heat to the boiler at 1450 K, flows across six tubes and boils the potassium inside them. The potassium vapor drives a turbine to make power. Twisted tapes in the tubes swirl the flow to keep liquid on the walls. We modeled the boiler as 20 segments, each with its own lithium stream, and looked for designs that take in 250 kW and 270 kW.",
@@ -938,7 +938,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "250 kW is reached with 0.142 kg/s of potassium in 4.0 m tubes.",
           "270 kW is reached with 0.152 kg/s of potassium, 25% more lithium and 2.5 m tubes.",
           "Both designs keep 17.5 mm tubes and lose under 4 kPa. Potassium data above 1,050 kPa is extrapolated, so a real design needs better data and more margin."],
-      link: "https://claude.ai/artifact/DxnGrV7eVFgf8i1FWyAGyR", a: ["Project article", "Thermal-hydraulic analysis of a lithium-heated potassium boiler for space Rankine-cycle power generation", "UC Berkeley, ME 258"],
+      link: "abstracts/potassium-boiler.pdf", a: ["Project article", "Thermal-hydraulic analysis of a lithium-heated potassium boiler for space Rankine-cycle power generation", "UC Berkeley, ME 258"],
       s: [["Context", "UC Berkeley, ME 258, team of two"], ["Result", "250 and 270 kW designs found"], ["Tools", "Python · Chen correlation"]] },
     { t: "Vortex splitter plate", f: "vortex", h: 118, cap: "FIG. 3.6 · ANSYS Fluent simulations, with the forces on the cylinder",
       v: [["no-splitter", "No plate", "A strong trail of alternating vortices"], ["splitter-1m", "1 m plate", "Vortices form farther back and are weaker"], ["splitter-4m", "4 m plate", "Weakest trail, and shedding starts later"], ["splitter-4m-streamlines", "4 m plate, streamlines", "The flow path turns wavy once shedding starts"]],
@@ -948,7 +948,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
           "Lift barely improves: about 14% lower with the 1 m plate and 4% with the 4 m plate. The plate helps where drag governs, not where fatigue from lift governs.",
           "The 4 m plate delays full shedding from about 0.7 s to 0.9 s but does not stop it.",
           "No mesh independence study was made, so the numbers compare the three cases rather than predict exact forces."],
-      link: "https://claude.ai/artifact/9Ax46hVCkVvWPYNwRXR7EQ", a: ["Project article", "Effect of a rigid splitter plate on vortex-induced forces on a circular cylinder", "UC Berkeley"],
+      link: "abstracts/splitter-plate.pdf", a: ["Project article", "Effect of a rigid splitter plate on vortex-induced forces on a circular cylinder", "UC Berkeley"],
       s: [["Method", "Transient 2D CFD, Re 200"], ["Result", "22% less drag with a 4 m plate"], ["Tools", "ANSYS Fluent"]] }
   ];
   /* simulation clips: four videos of the same 1.5 s of flow, played in step */
@@ -994,7 +994,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
     $("#pxLink").hidden = !d.link; if (d.link) {
       $("#pxLink a").href = d.link;
       $("#pxLink small").textContent = d.a[0]; $("#pxLink b").textContent = d.a[1]; $("#pxLink i").textContent = d.a[2];
-      $("#pxLink strong").textContent = d.a[0] === "Published paper" ? "Read the paper ↗" : "Read the article ↗";
+      $("#pxLink strong").textContent = d.a[0] === "Published paper" ? "Read the paper ↗" : "Read the abstract ↗";
     }
     showClips(d.v);
     $("#pxSpecs").innerHTML = d.s.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
